@@ -1,0 +1,328 @@
+export type Locale = 'ar' | 'en';
+export type ThemeMode = 'dark' | 'light';
+
+export interface AppCopy {
+  statusLive: string;
+  statusComingSoon: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  features: string[];
+  ctaLive: string;
+  ctaComingSoon: string;
+}
+
+export interface TranslationDictionary {
+  brandWordmark: string;
+  brandTitle: string;
+  nav: {
+    home: string;
+    apps: string;
+    philosophy: string;
+    contact: string;
+  };
+  controls: {
+    switchLang: string;
+    switchLangAria: string;
+    toggleThemeDark: string;
+    toggleThemeLight: string;
+    toggleAudioAria: string;
+    audioOnLabel: string;
+    audioOffLabel: string;
+    openMenu: string;
+    closeMenu: string;
+    installApp: string;
+    installIOS: string;
+    iosGuideTitle: string;
+    iosGuideStep1: string;
+    iosGuideStep2: string;
+    iosGuideClose: string;
+    offlineBadge: string;
+    errorTitle: string;
+    errorBody: string;
+    errorReload: string;
+  };
+  drawer: {
+    ecosystemLabel: string;
+    navigationLabel: string;
+    switcherLabel: string;
+    contactLabel: string;
+    footerStatus: string;
+  };
+  hero: {
+    eyebrow: string;
+    headline: string;
+    subtitle: string;
+    primaryCta: string;
+    secondaryCta: string;
+  };
+  showcase: {
+    sectionTitle: string;
+    sectionSubtitle: string;
+    upcomingBanner: string;
+    apps: {
+      'ahmeds-paper': AppCopy;
+      qalami: AppCopy;
+    };
+  };
+  philosophy: {
+    sectionTitle: string;
+    sectionSubtitle: string;
+    pillars: {
+      id: 'privacy' | 'performance' | 'minimalism';
+      index: string;
+      title: string;
+      body: string;
+    }[];
+  };
+  contact: {
+    title: string;
+    subtitle: string;
+    sendEmail: string;
+    copyEmail: string;
+    copied: string;
+  };
+  footer: {
+    tagline: string;
+    copyright: string;
+    onlineStatus: string;
+    offlineStatus: string;
+  };
+}
+
+export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
+  ar: {
+    brandWordmark: 'MIVRA',
+    brandTitle: 'منظومة ميرفا',
+    nav: {
+      home: 'الرئيسية',
+      apps: 'التطبيقات',
+      philosophy: 'فلسفة ميرفا',
+      contact: 'تواصل معنا',
+    },
+    controls: {
+      switchLang: 'EN',
+      switchLangAria: 'Switch language to English',
+      toggleThemeDark: 'التبديل إلى الوضع الداكن',
+      toggleThemeLight: 'التبديل إلى الوضع الفاتح',
+      toggleAudioAria: 'Toggle ambient music',
+      audioOnLabel: 'تشغيل الصوت الهادئ',
+      audioOffLabel: 'إيقاف الصوت الهادئ',
+      openMenu: 'فتح قائمة التنقل',
+      closeMenu: 'إغلاق قائمة التنقل',
+      installApp: 'تثبيت التطبيق',
+      installIOS: 'تثبيت على iOS',
+      iosGuideTitle: 'التثبيت على iPhone / iPad',
+      iosGuideStep1: 'اضغط على زر المشاركة (Share) في شريط سفاري.',
+      iosGuideStep2: 'مرّر للأسفل واختر «إضافة إلى الشاشة الرئيسية».',
+      iosGuideClose: 'إغلاق',
+      offlineBadge: 'وضع عدم الاتصال — يتم استخدام النسخة المحلية المحفوظة.',
+      errorTitle: 'حدث خطأ غير متوقع',
+      errorBody: 'نعتذر عن هذا الخلل البسيط. يمكنك إعادة تحميل الصفحة لاستعادة التجربة.',
+      errorReload: 'إعادة التحميل',
+    },
+    drawer: {
+      ecosystemLabel: 'منظومة ميرفا',
+      navigationLabel: 'التنقل السريع',
+      switcherLabel: 'تطبيقات المنظومة',
+      contactLabel: 'تواصل معنا',
+      footerStatus: '100% محلي وخاص · بدون إعلانات',
+    },
+    hero: {
+      eyebrow: 'منظومة تطبيقات محلية ومصقولة',
+      headline: 'ميرفا — أدوات رقمية هادئة، صُمّمت لتبقى لك.',
+      subtitle:
+        'مجموعة متكاملة من تطبيقات الويب والهاتف فائقة السرعة والجاهزة للعمل دون إنترنت؛ صُمّمت للقراءة والكتابة والدراسة بتركيز كامل دون ضجيج أو حسابات أو تتبّع.',
+      primaryCta: 'استكشف التطبيقات',
+      secondaryCta: 'فلسفة ميرفا',
+    },
+    showcase: {
+      sectionTitle: 'تطبيقات المنظومة',
+      sectionSubtitle: 'أدوات متخصصة تعمل بكفاءة محلية على جهازك، بواجهات صافية وتركيز كامل على المهمة.',
+      upcomingBanner: 'المزيد من أدوات ميرفا قيد التطوير...',
+      apps: {
+        'ahmeds-paper': {
+          statusLive: 'متاح الآن',
+          statusComingSoon: 'قريباً',
+          title: "Ahmed's Paper",
+          subtitle: 'أحمد بيبر',
+          description:
+            'قارئ واستوديو PDF ومستندات سريع يعمل بالكامل داخل جهازك بدون إنترنت، مع استجابة سلسة للكتابة والشرح والتنقل.',
+          features: [
+            'زوم انسيابي كـ Xodo',
+            '8 أدوات PDF والكتيّب',
+            'وضع الشرح والليزر',
+            'خصوصية محلية 100%',
+          ],
+          ctaLive: "افتح Ahmed's Paper",
+          ctaComingSoon: 'قريباً في المنظومة',
+        },
+        qalami: {
+          statusLive: 'متاح الآن',
+          statusComingSoon: 'قريباً',
+          title: 'قلمي — Qalami',
+          subtitle: 'Qalami',
+          description:
+            'مساحة كتابة وتدوين نظيفة وهادئة لصياغة الأفكار والملاحظات والنصوص بتركيز تام دون تشتيت.',
+          features: ['كتابة بلا تشتيت', 'حفظ محلي فوري', 'تنظيم مرن'],
+          ctaLive: 'افتح قلمي',
+          ctaComingSoon: 'قريباً في المنظومة',
+        },
+      },
+    },
+    philosophy: {
+      sectionTitle: 'فلسفة ميرفا',
+      sectionSubtitle: 'ثلاث ركائز معمارية تحكم كل سطر برمجي وكل تفصيل بصري في تطبيقاتنا.',
+      pillars: [
+        {
+          id: 'privacy',
+          index: '01.',
+          title: 'خصوصية محلية 100%',
+          body: 'ملفاتك وملاحظاتك تبقى على جهازك فقط — بلا حسابات إجبارية ولا خوادم تتبع أو جمع بيانات.',
+        },
+        {
+          id: 'performance',
+          index: '02.',
+          title: 'أداء بمستوى التطبيقات الأصلية',
+          body: 'خفة فائقة، عمل كامل بدون إنترنت (PWA)، واستجابة سلسة على أندرويد وآيفون والحاسوب.',
+        },
+        {
+          id: 'minimalism',
+          index: '03.',
+          title: 'هدوء بصري مقصود',
+          body: 'واجهات مصقولة تزيل الضجيج وتترك المساحة كاملة للقراءة والكتابة والإبداع.',
+        },
+      ],
+    },
+    contact: {
+      title: 'تواصل معنا',
+      subtitle: 'للاستفسارات والاقتراحات أو التعاون حول تطبيقات منظومة ميرفا، يسعدنا تواصلك المباشر.',
+      sendEmail: 'راسلنا عبر البريد',
+      copyEmail: 'نسخ البريد',
+      copied: 'تم النسخ ✓',
+    },
+    footer: {
+      tagline: 'منظومة تطبيقات محلية هادئة',
+      copyright: 'صُمّم بشغف ودقة معمارية · © 2026 MIVRA',
+      onlineStatus: 'جميع الأنظمة تعمل بكفاءة',
+      offlineStatus: 'العمل المحلي دون إنترنت مفعّل',
+    },
+  },
+  en: {
+    brandWordmark: 'MIVRA',
+    brandTitle: 'MIVRA Ecosystem',
+    nav: {
+      home: 'Home',
+      apps: 'Apps',
+      philosophy: 'Philosophy',
+      contact: 'Contact',
+    },
+    controls: {
+      switchLang: 'ع',
+      switchLangAria: 'التبديل إلى اللغة العربية',
+      toggleThemeDark: 'Switch to Dark Mode',
+      toggleThemeLight: 'Switch to Light Mode',
+      toggleAudioAria: 'Toggle ambient music',
+      audioOnLabel: 'Ambient Music On',
+      audioOffLabel: 'Ambient Music Off',
+      openMenu: 'Open navigation menu',
+      closeMenu: 'Close navigation menu',
+      installApp: 'Install App',
+      installIOS: 'Install on iOS',
+      iosGuideTitle: 'Install on iPhone / iPad',
+      iosGuideStep1: 'Tap the Share button in the Safari toolbar.',
+      iosGuideStep2: 'Scroll down and tap "Add to Home Screen".',
+      iosGuideClose: 'Close',
+      offlineBadge: 'Offline Mode — Cached local portal active.',
+      errorTitle: 'Something went wrong',
+      errorBody: 'An unexpected issue occurred. Reload the page to restore the portal.',
+      errorReload: 'Reload Page',
+    },
+    drawer: {
+      ecosystemLabel: 'MIVRA Ecosystem',
+      navigationLabel: 'Quick Navigation',
+      switcherLabel: 'Direct App Switcher',
+      contactLabel: 'Contact Us',
+      footerStatus: '100% Local & Private · Ad-Free',
+    },
+    hero: {
+      eyebrow: 'Calm Local-First Software Ecosystem',
+      headline: 'MIVRA — Calm Digital Tools, Built to Stay Yours.',
+      subtitle:
+        'A minimalist suite of fast, offline-ready web and mobile apps built for reading, writing, and focused study without clutter, mandatory accounts, or tracking.',
+      primaryCta: 'Explore Apps',
+      secondaryCta: 'Mivra Philosophy',
+    },
+    showcase: {
+      sectionTitle: 'The Ecosystem',
+      sectionSubtitle: 'Focused instruments engineered to run locally on your device with clarity and speed.',
+      upcomingBanner: 'More MIVRA tools are currently in development...',
+      apps: {
+        'ahmeds-paper': {
+          statusLive: 'Live Now',
+          statusComingSoon: 'Coming Soon',
+          title: "Ahmed's Paper",
+          subtitle: 'أحمد بيبر',
+          description:
+            'A fast, offline-first PDF reader and document studio running entirely on your device with fluid zoom, annotations, and study tools.',
+          features: [
+            'Xodo-fluid zoom',
+            '8 PDF & booklet tools',
+            'Lecture & laser mode',
+            '100% local privacy',
+          ],
+          ctaLive: "Open Ahmed's Paper",
+          ctaComingSoon: 'Coming Soon to MIVRA',
+        },
+        qalami: {
+          statusLive: 'Live Now',
+          statusComingSoon: 'Coming Soon',
+          title: 'Qalami',
+          subtitle: 'قلمي',
+          description:
+            'A quiet, distraction-free writing and note-taking studio designed for drafting thoughts, manuscripts, and structured notes with total focus.',
+          features: ['Distraction-free writing', 'Instant local save', 'Flexible organization'],
+          ctaLive: 'Open Qalami',
+          ctaComingSoon: 'Coming Soon to MIVRA',
+        },
+      },
+    },
+    philosophy: {
+      sectionTitle: 'Mivra Philosophy',
+      sectionSubtitle: 'Three architectural principles guiding every interaction and line of code.',
+      pillars: [
+        {
+          id: 'privacy',
+          index: '01.',
+          title: '100% Local-First Privacy',
+          body: 'Your documents and notes stay strictly on your device — no forced accounts, no tracking servers, and zero telemetry.',
+        },
+        {
+          id: 'performance',
+          index: '02.',
+          title: 'Native Fluidity',
+          body: 'Ultra-lightweight engineering, full offline PWA readiness, and crisp responsiveness across Android, iOS, and desktop.',
+        },
+        {
+          id: 'minimalism',
+          index: '03.',
+          title: 'Intentional Minimalism',
+          body: 'Refined surfaces that strip away visual noise so the entire canvas belongs to your reading, writing, and craft.',
+        },
+      ],
+    },
+    contact: {
+      title: 'Contact Us',
+      subtitle: 'Questions, feedback, or collaboration around the MIVRA ecosystem? Reach out directly anytime.',
+      sendEmail: 'Send Email',
+      copyEmail: 'Copy Email',
+      copied: 'Copied ✓',
+    },
+    footer: {
+      tagline: 'Calm Local-First Software Ecosystem',
+      copyright: 'Crafted with architectural precision · © 2026 MIVRA',
+      onlineStatus: 'Local & Offline-First',
+      offlineStatus: 'Offline Cache Active',
+    },
+  },
+};

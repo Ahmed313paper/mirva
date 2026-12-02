@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>MIVRA — ميرفا</title>
+    <meta
+      name="description"
+      content="ميرفا (MIVRA) — منظومة أدوات رقمية هادئة، محلية بالكامل وتعمل بدون إنترنت للقراءة والكتابة والدراسة. | Calm local-first digital tools built to stay yours."
+    />
+    <meta property="og:title" content="MIVRA — ميرفا" />
+    <meta
+      property="og:description"
+      content="منظومة ميرفا للتطبيقات الهادئة المحلية: أحمد بيبر وقلمي. | MIVRA Calm Local-First Software Ecosystem."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#10B981" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MIVRA" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('mivra_theme');
+          var theme = savedTheme === 'light' ? 'light' : 'dark';
+          var root = document.documentElement;
+          root.classList.toggle('dark', theme === 'dark');
+
+          var savedLang = localStorage.getItem('mivra_lang');
+          var lang = savedLang === 'en' ? 'en' : 'ar';
+          root.lang = lang;
+          root.dir = lang === 'en' ? 'ltr' : 'rtl';
+
+          var ua = navigator.userAgent || '';
+          var isIOS =
+            /iPad|iPhone|iPod/.test(ua) ||
+            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+          if (isIOS) {
+            root.setAttribute('data-ios', 'true');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#FAFAFA] text-[#0F172A] dark:bg-[#050708] dark:text-[#F8FAFC] antialiased selection:bg-[#10B981]/20 selection:text-[#10B981]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

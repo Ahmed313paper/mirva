@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <!-- Transparent background white + emerald split pixel-leaf emblem -->
+  <!-- Left white blade & stem -->
+  <path
+    d="M95 16C74 22 52 34 40 54C33 65 31 78 34 89L24 103C21 107 22 112 26 114C30 116 35 114 37 109L45 96L95 16Z"
+    fill="#FFFFFF"
+  />
+  <!-- Subtle dark outline for light-mode tab contrast -->
+  <path
+    d="M95 16C74 22 52 34 40 54C33 65 31 78 34 89L24 103C21 107 22 112 26 114C30 116 35 114 37 109L45 96L95 16Z"
+    stroke="#0F172A"
+    stroke-opacity="0.18"
+    stroke-width="2"
+    stroke-linejoin="round"
+  />
+  <!-- Right emerald blade with pixel cutout -->
+  <path
+    d="M97 19L49 95C62 98 76 93 87 82L81 76L88 69L80 61L89 52L96 59C101 46 101 32 97 19Z"
+    fill="#10B981"
+  />
+  <!-- Floating emerald pixel squares -->
+  <rect x="88" y="69" width="9" height="9" rx="1" fill="#10B981" />
+  <rect x="97" y="55" width="7" height="7" rx="1" fill="#10B981" />
+  <rect x="104" y="45" width="5.5" height="5.5" rx="1" fill="#10B981" />
+  <rect x="107" y="62" width="5" height="5" rx="1" fill="#10B981" />
+</svg>

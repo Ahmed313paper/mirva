@@ -1,0 +1,136 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {ECOSYSTEM_CONFIG} from '../config/ecosystem';
+import {
+  AMBIENT_CHORD_PROGRESSION,
+  AMBIENT_LOWPASS_HZ,
+  AMBIENT_MASTER_GAIN,
+  AMBIENT_STORAGE_KEY,
+  getChordByStep,
+  persistMusicPreference,
+  readInitialMusicPreference,
+} from './ambientAudio';
+import {
+  detectAppleMobileDevice,
+  isPlaceholderOrEmptyUrl,
+  normalizeExternalUrl,
+  resolveActiveSocialLinks,
+  resolveAppEntry,
+} from './ecosystem';
+
+test('detects Arabic template placeholders and empty URLs', () => {
+  assert.equal(isPlaceholderOrEmptyUrl('[ضع_رابط_احمد_بيبر_هنا]'), true);
+  assert.equal(isPlaceholderOrEmptyUrl('[ضع_رابط_قلمي_هنا]'), true);
+  assert.equal(isPlaceholderOrEmptyUrl('   '), true);
+  assert.equal(isPlaceholderOrEmptyUrl(''), true);
+  assert.equal(isPlaceholderOrEmptyUrl('https://ahmed-paper.vercel.app/'), false);
+});
+
+test('rejects unsafe protocols and invalid URLs', () => {
+  assert.equal(normalizeExternalUrl('javascript:alert(1)'), null);
+  assert.equal(normalizeExternalUrl('not a url'), null);
+  assert.equal(
+    normalizeExternalUrl('https://ahmed-paper.vercel.app/'),
+    'https://ahmed-paper.vercel.app/'
+  );
+});
+
+test("resolves Ahmed's Paper live URL and icon configuration", () => {
+  const ahmedsPaper = ECOSYSTEM_CONFIG.apps.find((a) => a.id === 'ahmeds-paper')!;
+  const resolved = resolveAppEntry(ahmedsPaper);
+  assert.equal(resolved.effectiveStatus, 'live');
+  assert.equal(resolved.resolvedUrl, 'https://ahmed-paper.vercel.app/');
+  assert.ok(resolved.iconSrc?.includes('file_0000000089148243860d365f4b3e187a_d4a0080c.png'));
+  assert.equal(resolved.iconFallbackSrc, '/ahmed-paper-icon.png');
+});
+
+test('resolves Qalami as coming_soon', () => {
+  const qalami = ECOSYSTEM_CONFIG.apps.find((a) => a.id === 'qalami')!;
+  const resolved = resolveAppEntry(qalami);
+  assert.equal(resolved.effectiveStatus, 'coming_soon');
+  assert.equal(resolved.resolvedUrl, null);
+});
+
+test('switches Qalami to live automatically when status is live and valid URL is configured', () => {
+  const qalami = ECOSYSTEM_CONFIG.apps.find((a) => a.id === 'qalami')!;
+  const resolved = resolveAppEntry({
+    ...qalami,
+    status: 'live',
+    url: 'https://qalami.mivra.app',
+  });
+  assert.equal(resolved.effectiveStatus, 'live');
+  assert.equal(resolved.resolvedUrl, 'https://qalami.mivra.app/');
+});
+
+test('configures official MIVRA contact email', () => {
+  assert.equal(ECOSYSTEM_CONFIG.contact.email, 'dae55ser@gmail.com');
+});
+
+test('hides placeholder social links and keeps configured valid links', () => {
+  assert.deepEqual(resolveActiveSocialLinks(ECOSYSTEM_CONFIG.socialLinks), []);
+
+  const withTelegram = resolveActiveSocialLinks([
+    ...ECOSYSTEM_CONFIG.socialLinks.slice(0, 1),
+    {
+      id: 'telegram',
+      labelEn: 'Telegram',
+      labelAr: 'تيليغرام',
+      url: 'https://t.me/mivra_apps',
+    },
+  ]);
+  assert.equal(withTelegram.length, 1);
+  assert.equal(withTelegram[0].id, 'telegram');
+  assert.equal(withTelegram[0].resolvedUrl, 'https://t.me/mivra_apps');
+});
+
+test('detects iPhone, iPad, and iPadOS desktop-UA devices accurately', () => {
+  assert.equal(
+    detectAppleMobileDevice('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)'),
+    true
+  );
+  assert.equal(
+    detectAppleMobileDevice('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 'MacIntel', 5),
+    true
+  );
+  assert.equal(
+    detectAppleMobileDevice('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 'MacIntel', 0),
+    false
+  );
+});
+
+test('ambient audio progression wraps cleanly and uses gentle studio parameters', () => {
+  assert.equal(AMBIENT_MASTER_GAIN <= 0.05, true);
+  assert.equal(AMBIENT_LOWPASS_HZ, 520);
+  assert.equal(getChordByStep(0).name, 'Cmaj9');
+  assert.equal(getChordByStep(AMBIENT_CHORD_PROGRESSION.length).name, 'Cmaj9');
+  assert.equal(getChordByStep(-1).name, 'Em7');
+});
+
+test('ambient music preference defaults to true and persists across toggles safely', () => {
+  const map = new Map<string, string>();
+  const mockStorage = {
+    getItem: (key: string) => map.get(key) ?? null,
+    setItem: (key: string, val: string) => {
+      map.set(key, val);
+    },
+  };
+
+  assert.equal(readInitialMusicPreference(mockStorage), true);
+  persistMusicPreference(false, mockStorage);
+  assert.equal(map.get(AMBIENT_STORAGE_KEY), 'false');
+  assert.equal(readInitialMusicPreference(mockStorage), false);
+  persistMusicPreference(true, mockStorage);
+  assert.equal(readInitialMusicPreference(mockStorage), true);
+
+  const throwingStorage = {
+    getItem: () => {
+      throw new Error('blocked');
+    },
+    setItem: () => {
+      throw new Error('blocked');
+    },
+  };
+  assert.equal(readInitialMusicPreference(throwingStorage), true);
+  assert.doesNotThrow(() => persistMusicPreference(false, throwingStorage));
+});
+

@@ -1,0 +1,6 @@
+{
+  "name": "MIVRA — ميرفا",
+  "description": "Official minimalist panoramic portal for MIVRA (ميرفا) — a calm, local-first software ecosystem including Ahmed's Paper and Qalami.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

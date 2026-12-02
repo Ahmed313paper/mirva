@@ -1,0 +1,140 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --mivra-font-ar: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+    --mivra-font-latin: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --mivra-font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --mivra-emerald: #10b981;
+    --mivra-emerald-hover: #059669;
+    --mivra-emerald-glow: rgba(16, 185, 129, 0.14);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    max-width: 100%;
+    font-family: var(--mivra-font-ar);
+  }
+
+  html[lang="en"] {
+    font-family: var(--mivra-font-latin);
+  }
+
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  /* Native-app feel & instant mobile touch response (no 300ms delay) */
+  header,
+  nav,
+  button,
+  a,
+  .mivra-no-select {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  header,
+  nav,
+  button,
+  a[role="button"],
+  .mivra-no-select {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* Universal iOS / Android cutout safe-area clearance for fixed top bar */
+  .mivra-topbar {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 12px);
+    padding-bottom: 12px;
+  }
+}
+
+.mivra-safe-container {
+  padding-inline: max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+}
+
+.mivra-hero-stage {
+  min-height: 82vh;
+  min-height: 82dvh;
+}
+
+.font-latin {
+  font-family: var(--mivra-font-latin);
+}
+
+.font-mono-tabular {
+  font-family: var(--mivra-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural panoramic grid */
+.mivra-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.dark .mivra-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+}
+
+/* GPU-only scroll reveal transitions */
+.mivra-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.mivra-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* 3-bar emerald equalizer animation (GPU scaleY only) */
+@keyframes mivra-eq-bar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.mivra-eq-1 {
+  animation: mivra-eq-bar 1.1s ease-in-out infinite;
+}
+.mivra-eq-2 {
+  animation: mivra-eq-bar 0.85s ease-in-out 0.2s infinite;
+}
+.mivra-eq-3 {
+  animation: mivra-eq-bar 1.25s ease-in-out 0.35s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .mivra-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .mivra-eq-1,
+  .mivra-eq-2,
+  .mivra-eq-3 {
+    animation: none;
+  }
+}
