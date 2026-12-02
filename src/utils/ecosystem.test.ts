@@ -3,12 +3,17 @@ import test from 'node:test';
 import {ECOSYSTEM_CONFIG} from '../config/ecosystem';
 import {
   AMBIENT_CHORD_PROGRESSION,
-  AMBIENT_LOWPASS_HZ,
-  AMBIENT_MASTER_GAIN,
+  AMBIENT_COMPRESSOR_CONFIG,
+  AMBIENT_LOWPASS_HZ_DESKTOP,
+  AMBIENT_LOWPASS_HZ_MOBILE,
+  AMBIENT_MASTER_GAIN_DESKTOP,
+  AMBIENT_MASTER_GAIN_MOBILE,
   AMBIENT_STORAGE_KEY,
+  configureIosAudioSession,
   getChordByStep,
   persistMusicPreference,
   readInitialMusicPreference,
+  resolveAmbientAudioProfile,
 } from './ambientAudio';
 import {
   detectAppleMobileDevice,
@@ -98,9 +103,33 @@ test('detects iPhone, iPad, and iPadOS desktop-UA devices accurately', () => {
   );
 });
 
-test('ambient audio progression wraps cleanly and uses gentle studio parameters', () => {
-  assert.equal(AMBIENT_MASTER_GAIN <= 0.05, true);
-  assert.equal(AMBIENT_LOWPASS_HZ, 520);
+test('ambient audio progression wraps cleanly and adapts gain and EQ for mobile vs desktop', () => {
+  const desktopProfile = resolveAmbientAudioProfile(false);
+  const mobileProfile = resolveAmbientAudioProfile(true);
+
+  assert.equal(desktopProfile.masterGain, AMBIENT_MASTER_GAIN_DESKTOP);
+  assert.equal(desktopProfile.masterGain, 0.065);
+  assert.equal(desktopProfile.lowpassHz, AMBIENT_LOWPASS_HZ_DESKTOP);
+  assert.equal(desktopProfile.lowpassHz, 720);
+  assert.equal(desktopProfile.presenceGainDb, 0);
+
+  assert.equal(mobileProfile.masterGain, AMBIENT_MASTER_GAIN_MOBILE);
+  assert.equal(mobileProfile.masterGain, 0.18);
+  assert.equal(mobileProfile.lowpassHz, AMBIENT_LOWPASS_HZ_MOBILE);
+  assert.equal(mobileProfile.lowpassHz, 980);
+  assert.equal(mobileProfile.presenceFreqHz, 1150);
+  assert.equal(mobileProfile.presenceQ, 0.9);
+  assert.equal(mobileProfile.presenceGainDb, 3.5);
+
+  assert.deepEqual(AMBIENT_COMPRESSOR_CONFIG, {
+    threshold: -20,
+    knee: 12,
+    ratio: 4,
+    attack: 0.01,
+    release: 0.25,
+  });
+
+  assert.doesNotThrow(() => configureIosAudioSession());
   assert.equal(getChordByStep(0).name, 'Cmaj9');
   assert.equal(getChordByStep(AMBIENT_CHORD_PROGRESSION.length).name, 'Cmaj9');
   assert.equal(getChordByStep(-1).name, 'Em7');

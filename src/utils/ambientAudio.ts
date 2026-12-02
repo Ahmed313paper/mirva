@@ -12,11 +12,82 @@ export const AMBIENT_CHORD_PROGRESSION: readonly AmbientChord[] = [
 ];
 
 export const AMBIENT_STORAGE_KEY = 'mivra_ambient_music';
-export const AMBIENT_MASTER_GAIN = 0.045;
-export const AMBIENT_LOWPASS_HZ = 520;
+export const AMBIENT_MASTER_GAIN_MOBILE = 0.18;
+export const AMBIENT_MASTER_GAIN_DESKTOP = 0.065;
+export const AMBIENT_LOWPASS_HZ_MOBILE = 980;
+export const AMBIENT_LOWPASS_HZ_DESKTOP = 720;
+export const AMBIENT_PRESENCE_FREQ_HZ = 1150;
+export const AMBIENT_PRESENCE_Q = 0.9;
+export const AMBIENT_PRESENCE_GAIN_MOBILE_DB = 3.5;
+export const AMBIENT_PRESENCE_GAIN_DESKTOP_DB = 0;
+export const AMBIENT_COMPRESSOR_CONFIG = {
+  threshold: -20,
+  knee: 12,
+  ratio: 4,
+  attack: 0.01,
+  release: 0.25,
+} as const;
 export const AMBIENT_CHORD_DURATION_MS = 5600;
 export const AMBIENT_ATTACK_SEC = 2.0;
 export const AMBIENT_RELEASE_SEC = 2.3;
+
+export interface AmbientAudioProfile {
+  isMobileOrTablet: boolean;
+  masterGain: number;
+  lowpassHz: number;
+  presenceFreqHz: number;
+  presenceQ: number;
+  presenceGainDb: number;
+}
+
+export function isMobileOrTabletDevice(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    const coarsePointer =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(pointer: coarse)').matches;
+    const hasTouchPoints =
+      typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0;
+    const isIosDataset =
+      typeof document !== 'undefined' &&
+      document.documentElement?.dataset?.ios === 'true';
+    return Boolean(coarsePointer || hasTouchPoints || isIosDataset);
+  } catch {
+    return false;
+  }
+}
+
+export function resolveAmbientAudioProfile(
+  isMobileOrTablet: boolean
+): AmbientAudioProfile {
+  return {
+    isMobileOrTablet,
+    masterGain: isMobileOrTablet
+      ? AMBIENT_MASTER_GAIN_MOBILE
+      : AMBIENT_MASTER_GAIN_DESKTOP,
+    lowpassHz: isMobileOrTablet
+      ? AMBIENT_LOWPASS_HZ_MOBILE
+      : AMBIENT_LOWPASS_HZ_DESKTOP,
+    presenceFreqHz: AMBIENT_PRESENCE_FREQ_HZ,
+    presenceQ: AMBIENT_PRESENCE_Q,
+    presenceGainDb: isMobileOrTablet
+      ? AMBIENT_PRESENCE_GAIN_MOBILE_DB
+      : AMBIENT_PRESENCE_GAIN_DESKTOP_DB,
+  };
+}
+
+export function configureIosAudioSession(): void {
+  try {
+    if (typeof navigator !== 'undefined' && 'audioSession' in navigator) {
+      const nav = navigator as unknown as {audioSession?: {type: string}};
+      if (nav.audioSession) {
+        nav.audioSession.type = 'playback';
+      }
+    }
+  } catch {
+    // Ignore on browsers without navigator.audioSession support
+  }
+}
 
 export function getChordByStep(step: number): AmbientChord {
   const len = AMBIENT_CHORD_PROGRESSION.length;
@@ -69,6 +140,8 @@ export class AmbientSoundscapeEngine {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
   private filter: BiquadFilterNode | null = null;
+  private presenceFilter: BiquadFilterNode | null = null;
+  private compressor: DynamicsCompressorNode | null = null;
   private timerId: number | null = null;
   private pauseTimeoutId: number | null = null;
   private step = 0;
@@ -85,7 +158,12 @@ export class AmbientSoundscapeEngine {
     this.onStateChange?.(this.isRunning());
   }
 
+  private getCurrentProfile(): AmbientAudioProfile {
+    return resolveAmbientAudioProfile(isMobileOrTabletDevice());
+  }
+
   private ensureContext(): boolean {
+    configureIosAudioSession();
     if (this.ctx) return true;
     try {
       const AudioCtx =
@@ -95,16 +173,37 @@ export class AmbientSoundscapeEngine {
       if (!AudioCtx) return false;
 
       const ctx = new AudioCtx();
+      const profile = this.getCurrentProfile();
+      const now = ctx.currentTime;
+
       const masterGain = ctx.createGain();
-      masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      masterGain.gain.setValueAtTime(0.0001, now);
 
       const filter = ctx.createBiquadFilter();
       filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(AMBIENT_LOWPASS_HZ, ctx.currentTime);
-      filter.Q.setValueAtTime(0.65, ctx.currentTime);
+      filter.frequency.setValueAtTime(profile.lowpassHz, now);
+      filter.Q.setValueAtTime(0.65, now);
 
-      filter.connect(masterGain);
-      masterGain.connect(ctx.destination);
+      const presenceFilter = ctx.createBiquadFilter();
+      presenceFilter.type = 'peaking';
+      presenceFilter.frequency.setValueAtTime(profile.presenceFreqHz, now);
+      presenceFilter.Q.setValueAtTime(profile.presenceQ, now);
+      presenceFilter.gain.setValueAtTime(profile.presenceGainDb, now);
+
+      const compressor = ctx.createDynamicsCompressor();
+      compressor.threshold.setValueAtTime(
+        AMBIENT_COMPRESSOR_CONFIG.threshold,
+        now
+      );
+      compressor.knee.setValueAtTime(AMBIENT_COMPRESSOR_CONFIG.knee, now);
+      compressor.ratio.setValueAtTime(AMBIENT_COMPRESSOR_CONFIG.ratio, now);
+      compressor.attack.setValueAtTime(AMBIENT_COMPRESSOR_CONFIG.attack, now);
+      compressor.release.setValueAtTime(AMBIENT_COMPRESSOR_CONFIG.release, now);
+
+      filter.connect(presenceFilter);
+      presenceFilter.connect(masterGain);
+      masterGain.connect(compressor);
+      compressor.connect(ctx.destination);
 
       ctx.onstatechange = () => {
         if (ctx.state === 'running') {
@@ -120,6 +219,8 @@ export class AmbientSoundscapeEngine {
       this.ctx = ctx;
       this.masterGain = masterGain;
       this.filter = filter;
+      this.presenceFilter = presenceFilter;
+      this.compressor = compressor;
       return true;
     } catch {
       return false;
@@ -163,6 +264,7 @@ export class AmbientSoundscapeEngine {
    * Starts or resumes playback inside a synchronous user gesture handler.
    */
   public start(fadeInSec = 0.6): boolean {
+    configureIosAudioSession();
     if (!this.ensureContext() || !this.ctx || !this.masterGain) {
       return false;
     }
@@ -174,25 +276,43 @@ export class AmbientSoundscapeEngine {
       }
 
       if (this.ctx.state === 'suspended') {
-        void this.ctx.resume().then(() => {
-          if (this.ctx?.state === 'running') {
-            this.unlocked = true;
-          }
-          this.notifyState();
-        }).catch(() => {});
+        void this.ctx
+          .resume()
+          .then(() => {
+            if (this.ctx?.state === 'running') {
+              this.unlocked = true;
+            }
+            this.notifyState();
+          })
+          .catch(() => {});
       } else if (this.ctx.state === 'running') {
         this.unlocked = true;
       }
 
+      const profile = this.getCurrentProfile();
       const now = this.ctx.currentTime;
+      const rampDuration = Math.max(fadeInSec, 0.05);
+
+      if (this.filter) {
+        this.filter.frequency.setValueAtTime(profile.lowpassHz, now);
+      }
+      if (this.presenceFilter) {
+        this.presenceFilter.frequency.setValueAtTime(
+          profile.presenceFreqHz,
+          now
+        );
+        this.presenceFilter.Q.setValueAtTime(profile.presenceQ, now);
+        this.presenceFilter.gain.setValueAtTime(profile.presenceGainDb, now);
+      }
+
       this.masterGain.gain.cancelScheduledValues(now);
       this.masterGain.gain.setValueAtTime(
         Math.max(this.masterGain.gain.value, 0.0001),
         now
       );
-      this.masterGain.gain.linearRampToValueAtTime(
-        AMBIENT_MASTER_GAIN,
-        now + fadeInSec
+      this.masterGain.gain.exponentialRampToValueAtTime(
+        profile.masterGain,
+        now + rampDuration
       );
 
       if (!this.playing) {
@@ -231,12 +351,16 @@ export class AmbientSoundscapeEngine {
 
     try {
       const now = this.ctx.currentTime;
+      const rampDuration = Math.max(fadeOutSec, 0.05);
       this.masterGain.gain.cancelScheduledValues(now);
       this.masterGain.gain.setValueAtTime(
         Math.max(this.masterGain.gain.value, 0.0001),
         now
       );
-      this.masterGain.gain.linearRampToValueAtTime(0.0001, now + fadeOutSec);
+      this.masterGain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        now + rampDuration
+      );
 
       this.notifyState();
 
@@ -249,7 +373,7 @@ export class AmbientSoundscapeEngine {
           }
           this.notifyState();
         }
-      }, Math.round(fadeOutSec * 1000) + 30);
+      }, Math.round(rampDuration * 1000) + 30);
     } catch {
       this.stopAllActiveNodes();
       this.notifyState();
@@ -341,11 +465,23 @@ export class AmbientSoundscapeEngine {
       } catch {}
       this.filter = null;
     }
+    if (this.presenceFilter) {
+      try {
+        this.presenceFilter.disconnect();
+      } catch {}
+      this.presenceFilter = null;
+    }
     if (this.masterGain) {
       try {
         this.masterGain.disconnect();
       } catch {}
       this.masterGain = null;
+    }
+    if (this.compressor) {
+      try {
+        this.compressor.disconnect();
+      } catch {}
+      this.compressor = null;
     }
     if (this.ctx) {
       try {
