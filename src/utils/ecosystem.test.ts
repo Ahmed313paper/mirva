@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {ECOSYSTEM_CONFIG} from '../config/ecosystem';
+import {TRANSLATIONS} from '../config/i18n';
 import {
   AMBIENT_CHORD_PROGRESSION,
   AMBIENT_COMPRESSOR_CONFIG,
@@ -9,6 +10,7 @@ import {
   AMBIENT_MASTER_GAIN_DESKTOP,
   AMBIENT_MASTER_GAIN_MOBILE,
   AMBIENT_STORAGE_KEY,
+  AmbientSoundscapeEngine,
   configureIosAudioSession,
   getChordByStep,
   persistMusicPreference,
@@ -114,7 +116,7 @@ test('ambient audio progression wraps cleanly and adapts gain and EQ for mobile 
   assert.equal(desktopProfile.presenceGainDb, 0);
 
   assert.equal(mobileProfile.masterGain, AMBIENT_MASTER_GAIN_MOBILE);
-  assert.equal(mobileProfile.masterGain, 0.18);
+  assert.equal(mobileProfile.masterGain, 0.20);
   assert.equal(mobileProfile.lowpassHz, AMBIENT_LOWPASS_HZ_MOBILE);
   assert.equal(mobileProfile.lowpassHz, 980);
   assert.equal(mobileProfile.presenceFreqHz, 1150);
@@ -133,6 +135,23 @@ test('ambient audio progression wraps cleanly and adapts gain and EQ for mobile 
   assert.equal(getChordByStep(0).name, 'Cmaj9');
   assert.equal(getChordByStep(AMBIENT_CHORD_PROGRESSION.length).name, 'Cmaj9');
   assert.equal(getChordByStep(-1).name, 'Em7');
+
+  const states: boolean[] = [];
+  const engine = new AmbientSoundscapeEngine();
+  const unsub = engine.subscribe((running) => states.push(running));
+  assert.deepEqual(states, [false]);
+  assert.equal(engine.isRunning(), false);
+  unsub();
+  engine.dispose();
+});
+
+test("Ahmed's Paper showcase keeps 3 clean feature pills without Xodo reference", () => {
+  const arFeatures = TRANSLATIONS.ar.showcase.apps['ahmeds-paper'].features;
+  const enFeatures = TRANSLATIONS.en.showcase.apps['ahmeds-paper'].features;
+  assert.equal(arFeatures.length, 3);
+  assert.equal(enFeatures.length, 3);
+  assert.equal(arFeatures.some((f) => /xodo|زوم/i.test(f)), false);
+  assert.equal(enFeatures.some((f) => /xodo|zoom/i.test(f)), false);
 });
 
 test('ambient music preference defaults to true and persists across toggles safely', () => {

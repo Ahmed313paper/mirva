@@ -123,6 +123,20 @@
   animation: mivra-eq-bar 1.25s ease-in-out 0.35s infinite;
 }
 
+/* Subtle emerald pulse ring while awaiting first tap to unlock audio */
+@keyframes mivra-await-pulse {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.mivra-await-ring {
+  animation: mivra-await-pulse 2.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -134,7 +148,8 @@
   }
   .mivra-eq-1,
   .mivra-eq-2,
-  .mivra-eq-3 {
+  .mivra-eq-3,
+  .mivra-await-ring {
     animation: none;
   }
 }

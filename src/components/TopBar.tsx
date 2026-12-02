@@ -77,47 +77,65 @@ export const TopBar: React.FC<TopBarProps> = ({
 
         {/* End Zone: Ambient Audio, Language, Theme, and Menu Drawer trigger */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          <button
-            type="button"
-            onClick={onToggleAudio}
-            aria-label={copy.controls.toggleAudioAria}
-            aria-pressed={musicEnabled}
-            data-audio-state={
-              !musicEnabled ? 'muted' : audioRunning ? 'running' : 'suspended'
-            }
-            title={
-              musicEnabled
-                ? copy.controls.audioOnLabel
-                : copy.controls.audioOffLabel
-            }
-            data-testid="audio-toggle"
-            className={`inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border px-2.5 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] ${
-              musicEnabled
-                ? audioRunning
-                  ? 'border-[#10B981]/50 bg-[#10B981]/12 text-[#059669] dark:text-[#10B981]'
-                  : 'border-[#10B981]/35 bg-[#10B981]/8 text-[#059669] dark:text-[#10B981]'
-                : 'border-slate-900/10 bg-white text-[#0F172A] hover:border-[#10B981]/50 hover:text-[#059669] dark:border-white/[0.08] dark:bg-[#0B0F10] dark:text-[#F8FAFC] dark:hover:border-[#10B981]/50 dark:hover:text-[#10B981]'
-            }`}
-          >
-            {musicEnabled ? (
-              <Volume2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-            ) : (
-              <VolumeX className="h-4 w-4 shrink-0" aria-hidden="true" />
-            )}
-
-            {/* Animate 3 emerald equalizer bars only when music is enabled AND AudioContext is running */}
-            {musicEnabled && audioRunning && (
-              <span
-                className="flex h-3 items-end gap-[2px]"
-                aria-hidden="true"
-                data-testid="audio-equalizer"
+          {(() => {
+            const isActuallyPlaying = musicEnabled && audioRunning;
+            const isAwaitingUnlock = musicEnabled && !audioRunning;
+            return (
+              <button
+                type="button"
+                onClick={onToggleAudio}
+                aria-label={copy.controls.toggleAudioAria}
+                aria-pressed={musicEnabled}
+                data-audio-state={
+                  !musicEnabled
+                    ? 'muted'
+                    : isActuallyPlaying
+                      ? 'running'
+                      : 'suspended'
+                }
+                title={
+                  musicEnabled
+                    ? copy.controls.audioOnLabel
+                    : copy.controls.audioOffLabel
+                }
+                data-testid="audio-toggle"
+                className={`relative inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border px-2.5 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] ${
+                  musicEnabled
+                    ? isActuallyPlaying
+                      ? 'border-[#10B981]/50 bg-[#10B981]/12 text-[#059669] dark:text-[#10B981]'
+                      : 'border-[#10B981]/35 bg-[#10B981]/8 text-[#059669] dark:text-[#10B981]'
+                    : 'border-slate-900/10 bg-white text-[#0F172A] hover:border-[#10B981]/50 hover:text-[#059669] dark:border-white/[0.08] dark:bg-[#0B0F10] dark:text-[#F8FAFC] dark:hover:border-[#10B981]/50 dark:hover:text-[#10B981]'
+                }`}
               >
-                <span className="h-3 w-[2px] origin-bottom rounded-full bg-current mivra-eq-1" />
-                <span className="h-3 w-[2px] origin-bottom rounded-full bg-current mivra-eq-2" />
-                <span className="h-3 w-[2px] origin-bottom rounded-full bg-current mivra-eq-3" />
-              </span>
-            )}
-          </button>
+                {isAwaitingUnlock && (
+                  <span
+                    className="mivra-await-ring pointer-events-none absolute -inset-[2px] rounded-[10px] border border-[#10B981]/45"
+                    aria-hidden="true"
+                    data-testid="audio-await-ring"
+                  />
+                )}
+
+                {musicEnabled ? (
+                  <Volume2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                ) : (
+                  <VolumeX className="h-4 w-4 shrink-0" aria-hidden="true" />
+                )}
+
+                {/* Animate 3 emerald equalizer bars ONLY when music is enabled AND AudioContext is running */}
+                {isActuallyPlaying && (
+                  <span
+                    className="flex h-3 items-end gap-[2px]"
+                    aria-hidden="true"
+                    data-testid="audio-equalizer"
+                  >
+                    <span className="h-3 w-[2px] origin-bottom rounded-full bg-current mivra-eq-1" />
+                    <span className="h-3 w-[2px] origin-bottom rounded-full bg-current mivra-eq-2" />
+                    <span className="h-3 w-[2px] origin-bottom rounded-full bg-current mivra-eq-3" />
+                  </span>
+                )}
+              </button>
+            );
+          })()}
 
           <button
             type="button"

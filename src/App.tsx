@@ -115,7 +115,7 @@ export default function App() {
 
     const events: (keyof WindowEventMap)[] = [
       'pointerdown',
-      'touchstart',
+      'touchend',
       'click',
       'keydown',
     ];
@@ -126,13 +126,16 @@ export default function App() {
         return;
       }
 
-      clearPendingUnlock();
-
       if (!musicEnabledRef.current || !audioEngineRef.current) {
+        clearPendingUnlock();
         return;
       }
 
-      audioEngineRef.current.start(0.8);
+      audioEngineRef.current.start(0.6);
+
+      if (audioEngineRef.current.isUnlocked()) {
+        clearPendingUnlock();
+      }
     };
 
     for (const evt of events) {
@@ -150,10 +153,15 @@ export default function App() {
   }, [clearPendingUnlock]);
 
   useEffect(() => {
-    const engine = new AmbientSoundscapeEngine((running) => {
-      setIsAudioRunning(running);
-    });
+    const engine = new AmbientSoundscapeEngine();
     audioEngineRef.current = engine;
+
+    const unsubscribe = engine.subscribe((running) => {
+      setIsAudioRunning(running);
+      if (running) {
+        clearPendingUnlock();
+      }
+    });
 
     if (musicEnabledRef.current) {
       const startedImmediately = engine.tryAutoStart();
@@ -177,6 +185,7 @@ export default function App() {
 
     document.addEventListener('visibilitychange', handleVisibilityChange);
     return () => {
+      unsubscribe();
       clearPendingUnlock();
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       engine.dispose();
@@ -186,9 +195,10 @@ export default function App() {
 
   const handleToggleAudio = useCallback(() => {
     if (!audioEngineRef.current) {
-      audioEngineRef.current = new AmbientSoundscapeEngine((running) => {
+      const engine = new AmbientSoundscapeEngine((running) => {
         setIsAudioRunning(running);
       });
+      audioEngineRef.current = engine;
     }
     const engine = audioEngineRef.current;
 

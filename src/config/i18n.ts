@@ -149,7 +149,6 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           description:
             'قارئ واستوديو PDF ومستندات سريع يعمل بالكامل داخل جهازك بدون إنترنت، مع استجابة سلسة للكتابة والشرح والتنقل.',
           features: [
-            'زوم انسيابي كـ Xodo',
             '8 أدوات PDF والكتيّب',
             'وضع الشرح والليزر',
             'خصوصية محلية 100%',
@@ -266,7 +265,6 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           description:
             'A fast, offline-first PDF reader and document studio running entirely on your device with fluid zoom, annotations, and study tools.',
           features: [
-            'Xodo-fluid zoom',
             '8 PDF & booklet tools',
             'Lecture & laser mode',
             '100% local privacy',

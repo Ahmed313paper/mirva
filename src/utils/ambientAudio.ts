@@ -12,7 +12,7 @@ export const AMBIENT_CHORD_PROGRESSION: readonly AmbientChord[] = [
 ];
 
 export const AMBIENT_STORAGE_KEY = 'mivra_ambient_music';
-export const AMBIENT_MASTER_GAIN_MOBILE = 0.18;
+export const AMBIENT_MASTER_GAIN_MOBILE = 0.20;
 export const AMBIENT_MASTER_GAIN_DESKTOP = 0.065;
 export const AMBIENT_LOWPASS_HZ_MOBILE = 980;
 export const AMBIENT_LOWPASS_HZ_DESKTOP = 720;
@@ -146,16 +146,30 @@ export class AmbientSoundscapeEngine {
   private pauseTimeoutId: number | null = null;
   private step = 0;
   private playing = false;
+  private wantPlaying = false;
   private unlocked = false;
   private activeNodes: ActiveChordNodes[] = [];
-  private onStateChange?: AudioStateListener;
+  private listeners = new Set<AudioStateListener>();
 
   constructor(onStateChange?: AudioStateListener) {
-    this.onStateChange = onStateChange;
+    if (onStateChange) {
+      this.listeners.add(onStateChange);
+    }
+  }
+
+  public subscribe(listener: AudioStateListener): () => void {
+    this.listeners.add(listener);
+    listener(this.isRunning());
+    return () => {
+      this.listeners.delete(listener);
+    };
   }
 
   private notifyState(): void {
-    this.onStateChange?.(this.isRunning());
+    const running = this.isRunning();
+    for (const listener of this.listeners) {
+      listener(running);
+    }
   }
 
   private getCurrentProfile(): AmbientAudioProfile {
@@ -227,6 +241,75 @@ export class AmbientSoundscapeEngine {
     }
   }
 
+  private primeSilentBuffer(): void {
+    if (!this.ctx || this.unlocked) return;
+    try {
+      const buffer = this.ctx.createBuffer(
+        1,
+        1,
+        this.ctx.sampleRate || 22050
+      );
+      const source = this.ctx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(this.ctx.destination);
+      source.start(0);
+      source.onended = () => {
+        try {
+          source.disconnect();
+        } catch {
+          // Ignore disconnect errors
+        }
+      };
+    } catch {
+      // Ignore silent buffer priming errors
+    }
+  }
+
+  private activateRunningPlayback(fadeInSec: number): void {
+    if (!this.ctx || !this.masterGain || this.ctx.state !== 'running' || !this.wantPlaying) {
+      return;
+    }
+
+    const profile = this.getCurrentProfile();
+    const now = this.ctx.currentTime;
+    const rampDuration = Math.max(fadeInSec, 0.05);
+
+    if (this.filter) {
+      this.filter.frequency.setValueAtTime(profile.lowpassHz, now);
+    }
+    if (this.presenceFilter) {
+      this.presenceFilter.frequency.setValueAtTime(
+        profile.presenceFreqHz,
+        now
+      );
+      this.presenceFilter.Q.setValueAtTime(profile.presenceQ, now);
+      this.presenceFilter.gain.setValueAtTime(profile.presenceGainDb, now);
+    }
+
+    // Schedule ramp only when AudioContext is live & running using live currentTime
+    if (!this.playing) {
+      this.masterGain.gain.cancelScheduledValues(now);
+      this.masterGain.gain.setValueAtTime(0.0001, now);
+      this.masterGain.gain.linearRampToValueAtTime(
+        profile.masterGain,
+        now + rampDuration
+      );
+
+      this.playing = true;
+      this.scheduleCurrentChord();
+      if (this.timerId === null) {
+        this.timerId = window.setInterval(() => {
+          if (this.playing && this.ctx?.state === 'running') {
+            this.step += 1;
+            this.scheduleCurrentChord();
+          }
+        }, AMBIENT_CHORD_DURATION_MS);
+      }
+    }
+
+    this.notifyState();
+  }
+
   public isPlaying(): boolean {
     return this.playing;
   }
@@ -256,12 +339,14 @@ export class AmbientSoundscapeEngine {
       return this.start(0.6);
     }
 
+    this.wantPlaying = true;
     this.notifyState();
     return false;
   }
 
   /**
    * Starts or resumes playback inside a synchronous user gesture handler.
+   * Never schedules gain ramps while AudioContext is suspended.
    */
   public start(fadeInSec = 0.6): boolean {
     configureIosAudioSession();
@@ -275,56 +360,35 @@ export class AmbientSoundscapeEngine {
         this.pauseTimeoutId = null;
       }
 
-      if (this.ctx.state === 'suspended') {
-        void this.ctx
-          .resume()
-          .then(() => {
-            if (this.ctx?.state === 'running') {
-              this.unlocked = true;
-            }
-            this.notifyState();
-          })
-          .catch(() => {});
-      } else if (this.ctx.state === 'running') {
+      this.wantPlaying = true;
+
+      if (this.ctx.state === 'running') {
         this.unlocked = true;
+        this.activateRunningPlayback(fadeInSec);
+        return true;
       }
 
-      const profile = this.getCurrentProfile();
-      const now = this.ctx.currentTime;
-      const rampDuration = Math.max(fadeInSec, 0.05);
+      // Play a silent 1-sample buffer synchronously inside the user gesture to unlock iOS hardware audio
+      this.primeSilentBuffer();
 
-      if (this.filter) {
-        this.filter.frequency.setValueAtTime(profile.lowpassHz, now);
-      }
-      if (this.presenceFilter) {
-        this.presenceFilter.frequency.setValueAtTime(
-          profile.presenceFreqHz,
-          now
-        );
-        this.presenceFilter.Q.setValueAtTime(profile.presenceQ, now);
-        this.presenceFilter.gain.setValueAtTime(profile.presenceGainDb, now);
-      }
-
-      this.masterGain.gain.cancelScheduledValues(now);
-      this.masterGain.gain.setValueAtTime(
-        Math.max(this.masterGain.gain.value, 0.0001),
-        now
-      );
-      this.masterGain.gain.exponentialRampToValueAtTime(
-        profile.masterGain,
-        now + rampDuration
-      );
-
-      if (!this.playing) {
-        this.playing = true;
-        this.scheduleCurrentChord();
-        this.timerId = window.setInterval(() => {
-          if (this.playing) {
-            this.step += 1;
-            this.scheduleCurrentChord();
+      // Resume first, then schedule gain ramp & chords inside .then() ONLY once state === 'running'
+      void this.ctx
+        .resume()
+        .then(() => {
+          if (this.ctx?.state === 'running') {
+            this.unlocked = true;
+            if (this.wantPlaying) {
+              this.activateRunningPlayback(fadeInSec);
+            } else {
+              this.notifyState();
+            }
+          } else {
+            this.notifyState();
           }
-        }, AMBIENT_CHORD_DURATION_MS);
-      }
+        })
+        .catch(() => {
+          this.notifyState();
+        });
 
       this.notifyState();
       return true;
@@ -334,6 +398,7 @@ export class AmbientSoundscapeEngine {
   }
 
   public pause(fadeOutSec = 0.35): void {
+    this.wantPlaying = false;
     this.playing = false;
     if (this.timerId !== null) {
       window.clearInterval(this.timerId);
@@ -350,6 +415,12 @@ export class AmbientSoundscapeEngine {
     }
 
     try {
+      if (this.ctx.state !== 'running') {
+        this.stopAllActiveNodes();
+        this.notifyState();
+        return;
+      }
+
       const now = this.ctx.currentTime;
       const rampDuration = Math.max(fadeOutSec, 0.05);
       this.masterGain.gain.cancelScheduledValues(now);
@@ -357,16 +428,13 @@ export class AmbientSoundscapeEngine {
         Math.max(this.masterGain.gain.value, 0.0001),
         now
       );
-      this.masterGain.gain.exponentialRampToValueAtTime(
-        0.0001,
-        now + rampDuration
-      );
+      this.masterGain.gain.linearRampToValueAtTime(0.0001, now + rampDuration);
 
       this.notifyState();
 
       this.pauseTimeoutId = window.setTimeout(() => {
         this.pauseTimeoutId = null;
-        if (!this.playing) {
+        if (!this.wantPlaying) {
           this.stopAllActiveNodes();
           if (this.ctx && this.ctx.state === 'running') {
             void this.ctx.suspend().catch(() => {});
@@ -449,7 +517,9 @@ export class AmbientSoundscapeEngine {
   }
 
   public dispose(): void {
+    this.wantPlaying = false;
     this.playing = false;
+    this.listeners.clear();
     if (this.timerId !== null) {
       window.clearInterval(this.timerId);
       this.timerId = null;
