@@ -8,6 +8,7 @@ import {ContactEmailActions} from './ContactEmailActions';
 import {MivraStackedLockup} from './MivraEmblem';
 import {PWAInstallButton} from './PWAInstallButton';
 import {QalamiIcon} from './QalamiIcon';
+import {TayfIcon} from './TayfIcon';
 
 interface NavigationDrawerProps {
   open: boolean;
@@ -134,12 +135,15 @@ export const NavigationDrawer: React.FC<NavigationDrawerProps> = ({
               const appCopy = copy.showcase.apps[app.id];
               const isLive = app.effectiveStatus === 'live' && !!app.resolvedUrl;
               const isAhmed = app.id === 'ahmeds-paper';
+              const isTayf = app.id === 'tayf';
 
               const innerContent = (
                 <div className="flex w-full items-center justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
                     {isAhmed ? (
                       <AhmedPaperIcon size="sm" />
+                    ) : isTayf ? (
+                      <TayfIcon size="sm" />
                     ) : (
                       <QalamiIcon size="sm" />
                     )}

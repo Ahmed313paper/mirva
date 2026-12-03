@@ -1,17 +1,21 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {ArrowUpLeft, ArrowUpRight, Clock} from 'lucide-react';
+import type {EcosystemAppConfig} from '../config/ecosystem';
 import type {Locale, TranslationDictionary} from '../config/i18n';
 import {useReveal} from '../hooks/useReveal';
 import type {ResolvedEcosystemApp} from '../utils/ecosystem';
 import {AhmedPaperIcon} from './AhmedPaperIcon';
-import {AhmedsPaperMockup, QalamiMockup} from './AppPreviewMockups';
+import {AhmedsPaperMockup, QalamiMockup, TayfMockup} from './AppPreviewMockups';
 import {QalamiIcon} from './QalamiIcon';
+import {TayfIcon} from './TayfIcon';
 
 interface EcosystemShowcaseProps {
   locale: Locale;
   copy: TranslationDictionary;
   apps: ResolvedEcosystemApp[];
 }
+
+type AppTabFilter = 'all' | EcosystemAppConfig['id'];
 
 export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
   locale,
@@ -21,6 +25,12 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
   const isRtl = locale === 'ar';
   const ExternalArrow = isRtl ? ArrowUpLeft : ArrowUpRight;
   const {ref: sectionRef, visible} = useReveal<HTMLElement>();
+  const [selectedTab, setSelectedTab] = useState<AppTabFilter>('all');
+
+  const visibleApps =
+    selectedTab === 'all'
+      ? apps
+      : apps.filter((app) => app.id === selectedTab);
 
   return (
     <section
@@ -29,31 +39,95 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
       className="scroll-mt-20 border-t border-slate-900/8 py-16 sm:py-24 dark:border-white/[0.06]"
     >
       <div className="mivra-safe-container mx-auto max-w-6xl lg:px-8">
-        {/* Section Heading */}
+        {/* Section Heading + Minimalist Ecosystem App Tabs */}
         <div
-          className="mivra-reveal mb-10 max-w-2xl sm:mb-12"
+          className="mivra-reveal mb-8 flex flex-col gap-6 sm:mb-12 lg:flex-row lg:items-end lg:justify-between"
           data-visible={visible ? 'true' : 'false'}
         >
-          <h2 className="text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl dark:text-[#F8FAFC]">
-            {copy.showcase.sectionTitle}
-          </h2>
-          <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-[#94A3B8]">
-            {copy.showcase.sectionSubtitle}
-          </p>
+          <div className="max-w-2xl">
+            <h2 className="text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl dark:text-[#F8FAFC]">
+              {copy.showcase.sectionTitle}
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-[#94A3B8]">
+              {copy.showcase.sectionSubtitle}
+            </p>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label={copy.showcase.sectionTitle}
+            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-900/10 bg-white p-1 dark:border-white/[0.08] dark:bg-[#0B0F10]"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={selectedTab === 'all'}
+              data-testid="tab-all"
+              onClick={() => setSelectedTab('all')}
+              className={`min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] ${
+                selectedTab === 'all'
+                  ? 'bg-[#10B981] text-[#050708]'
+                  : 'text-slate-600 hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
+              }`}
+            >
+              {copy.showcase.allAppsTab}
+            </button>
+            {apps.map((app) => {
+              const active = selectedTab === app.id;
+              const isTayf = app.id === 'tayf';
+              return (
+                <button
+                  key={app.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  data-testid={`tab-${app.id}`}
+                  onClick={() => setSelectedTab(app.id)}
+                  className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] ${
+                    active
+                      ? isTayf
+                        ? 'text-[#09090B]'
+                        : 'text-white'
+                      : 'text-slate-600 hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
+                  }`}
+                  style={active ? {backgroundColor: app.accent} : undefined}
+                >
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${active ? 'bg-current opacity-85' : ''}`}
+                    style={!active ? {backgroundColor: app.accent} : undefined}
+                    aria-hidden="true"
+                  />
+                  <span>{isRtl ? app.nameAr : app.nameEn}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Panoramic Split Cards */}
         <div className="flex flex-col gap-8">
-          {apps.map((app) => {
+          {visibleApps.map((app) => {
             const appCopy = copy.showcase.apps[app.id];
             const isLive = app.effectiveStatus === 'live' && !!app.resolvedUrl;
             const isAhmed = app.id === 'ahmeds-paper';
+            const isTayf = app.id === 'tayf';
+
+            const cardBorderClasses = isTayf
+              ? 'border-[#FFB800]/30 hover:border-[#FFB800]/60 dark:border-[#FFB800]/30 dark:hover:border-[#FFB800]/60'
+              : 'border-slate-900/10 hover:border-slate-900/20 dark:border-white/[0.07] dark:hover:border-white/[0.15]';
+
+            const ctaClasses = isAhmed
+              ? 'bg-[#E60026] text-white hover:bg-[#cc0022] focus-visible:ring-[#E60026]'
+              : isTayf
+                ? 'bg-[#FFB800] text-[#09090B] hover:bg-[#FFC72C] focus-visible:ring-[#FFB800]'
+                : 'bg-[#2563EB] text-white hover:bg-[#3B82F6] focus-visible:ring-[#2563EB]';
 
             return (
               <article
                 key={app.id}
+                data-app-id={app.id}
                 data-visible={visible ? 'true' : 'false'}
-                className="mivra-reveal group relative overflow-hidden rounded-2xl border border-slate-900/10 bg-white transition-colors duration-200 hover:border-slate-900/20 dark:border-white/[0.07] dark:bg-[#0B0F10] dark:hover:border-white/[0.15]"
+                className={`mivra-reveal group relative overflow-hidden rounded-2xl border bg-white transition-colors duration-200 dark:bg-[#0B0F10] ${cardBorderClasses}`}
               >
                 {/* Subtle accent hover glow inside card edge */}
                 <div
@@ -71,6 +145,8 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
                       <div className="flex items-center gap-4">
                         {isAhmed ? (
                           <AhmedPaperIcon size="lg" />
+                        ) : isTayf ? (
+                          <TayfIcon size="lg" />
                         ) : (
                           <QalamiIcon size="lg" />
                         )}
@@ -132,11 +208,7 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
                           href={app.resolvedUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={`inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B0F10] ${
-                            isAhmed
-                              ? 'bg-[#E60026] hover:bg-[#cc0022] focus-visible:ring-[#E60026]'
-                              : 'bg-[#2563EB] hover:bg-[#3B82F6] focus-visible:ring-[#2563EB]'
-                          }`}
+                          className={`inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B0F10] ${ctaClasses}`}
                         >
                           <span>{appCopy.ctaLive}</span>
                           <ExternalArrow
@@ -160,6 +232,8 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
                   <div className="lg:col-span-6">
                     {isAhmed ? (
                       <AhmedsPaperMockup locale={locale} />
+                    ) : isTayf ? (
+                      <TayfMockup locale={locale} />
                     ) : (
                       <QalamiMockup locale={locale} />
                     )}

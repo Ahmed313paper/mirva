@@ -1,6 +1,7 @@
 import React from 'react';
 import type {Locale} from '../config/i18n';
 import {AhmedPaperIcon} from './AhmedPaperIcon';
+import {TayfIcon} from './TayfIcon';
 
 interface MockupProps {
   locale: Locale;
@@ -82,7 +83,7 @@ export const AhmedsPaperMockup: React.FC<MockupProps> = ({locale}) => {
 
           <div className="mt-3 flex items-center justify-between pt-2 border-t border-white/[0.05] text-[10px] text-slate-500">
             <span>{isRtl ? 'محلي · بدون إنترنت' : 'Offline · Local Engine'}</span>
-            <span className="font-mono-tabular">V3.1</span>
+            <span className="font-mono-tabular">V3.2</span>
           </div>
         </div>
       </div>
@@ -165,6 +166,91 @@ export const QalamiMockup: React.FC<MockupProps> = ({locale}) => {
       <div className="relative z-10 flex items-center justify-between px-1 text-[10px] text-slate-500">
         <span>{isRtl ? 'وضع التركيز التام' : 'Focus Canvas'}</span>
         <span className="font-mono-tabular text-[#3B82F6]">V1.0</span>
+      </div>
+    </div>
+  );
+};
+
+export const TayfMockup: React.FC<MockupProps> = ({locale}) => {
+  const isRtl = locale === 'ar';
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none select-none relative flex h-full min-h-[260px] w-full flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#07090B] p-4 shadow-inner"
+    >
+      {/* Subtle Solar-Gold Ambient Corner Glow */}
+      <div
+        className="absolute -top-10 end-4 h-40 w-40 rounded-full opacity-20 blur-3xl"
+        style={{backgroundColor: '#FFB800'}}
+      />
+
+      {/* Top Studio Toolbar */}
+      <div
+        dir="ltr"
+        className="relative z-10 flex items-center justify-between border-b border-white/[0.07] pb-2.5"
+      >
+        <div className="flex items-center gap-2">
+          <TayfIcon size="xs" />
+          <span className="font-latin text-[11px] font-medium text-slate-300">
+            Identity_Canvas.tayf
+          </span>
+        </div>
+        <div className="font-mono-tabular flex items-center gap-2.5 text-[10px] text-slate-400">
+          <span>RGB · 16-bit</span>
+          <span className="text-white/20">|</span>
+          <span className="text-[#FFB800]">100%</span>
+        </div>
+      </div>
+
+      {/* Layers Rail + Hybrid Vector & Typography Canvas */}
+      <div className="relative z-10 my-3 grid flex-1 grid-cols-12 gap-3">
+        {/* Layer Stack */}
+        <div className="col-span-4 hidden flex-col gap-1.5 border-e border-white/[0.06] pe-2.5 sm:flex">
+          <div className="flex items-center justify-between rounded border border-[#FFB800]/55 bg-[#14130D] px-2 py-1.5 text-[9px] text-[#FFB800]">
+            <span>{isRtl ? 'طبقة Vector' : 'Vector Path'}</span>
+            <span className="h-1.5 w-1.5 rounded-full bg-[#FFB800]" />
+          </div>
+          <div className="flex items-center justify-between rounded border border-white/[0.06] bg-[#0D1013] px-2 py-1.5 text-[9px] text-slate-400">
+            <span>{isRtl ? 'تيبوغرافي' : 'Arabic Type'}</span>
+            <span className="h-1.5 w-1.5 rounded-full bg-slate-500/50" />
+          </div>
+          <div className="flex items-center justify-between rounded border border-white/[0.05] bg-[#0D1013] px-2 py-1.5 text-[9px] text-slate-500">
+            <span>{isRtl ? 'تعديل لوني' : 'Color LUT'}</span>
+            <span className="h-1.5 w-1.5 rounded-full bg-slate-600/40" />
+          </div>
+        </div>
+
+        {/* Design Artboard */}
+        <div className="col-span-12 flex flex-col justify-between rounded-lg border border-white/[0.07] bg-[#0F1216] p-4 sm:col-span-8">
+          <div className="relative flex flex-1 items-center justify-center rounded border border-dashed border-[#FFB800]/30 bg-[#090B0E] p-3">
+            {/* Vector bounding box with corner handles */}
+            <span className="absolute -top-1 -start-1 h-2 w-2 border border-[#FFB800] bg-[#090B0E]" />
+            <span className="absolute -top-1 -end-1 h-2 w-2 border border-[#FFB800] bg-[#090B0E]" />
+            <span className="absolute -bottom-1 -start-1 h-2 w-2 border border-[#FFB800] bg-[#090B0E]" />
+            <span className="absolute -bottom-1 -end-1 h-2 w-2 border border-[#FFB800] bg-[#090B0E]" />
+
+            <div className="flex flex-col items-center gap-2 text-center">
+              <div className="flex items-center gap-2">
+                <span className="h-6 w-6 rotate-45 rounded-sm border-2 border-[#FFB800]/90 bg-[#FFB800]/15" />
+                <span className="h-6 w-6 rounded-full border border-white/60 bg-white/10" />
+              </div>
+              <div className="h-1.5 w-24 rounded-full bg-slate-200/75" />
+              <div className="h-1 w-16 rounded-full bg-[#FFB800]/70" />
+            </div>
+          </div>
+
+          <div className="mt-3 flex items-center justify-between border-t border-white/[0.05] pt-2 text-[10px] text-slate-500">
+            <span>{isRtl ? 'طبقات · Vector · تيبوغرافي' : 'Layers · Vector · Type'}</span>
+            <span className="font-mono-tabular text-[#FFB800]">V1.0</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Non-Destructive Adjustment Bar */}
+      <div className="relative z-10 flex items-center justify-between px-1 text-[10px] text-slate-500">
+        <span>{isRtl ? 'تعديل غير تدميري 100%' : '100% Non-Destructive'}</span>
+        <span className="font-mono-tabular text-[#FFB800]">GPU · Local</span>
       </div>
     </div>
   );

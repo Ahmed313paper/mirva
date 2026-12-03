@@ -1,7 +1,7 @@
 export type AppStatus = 'live' | 'coming_soon';
 
 export interface EcosystemAppConfig {
-  id: 'ahmeds-paper' | 'qalami';
+  id: 'ahmeds-paper' | 'qalami' | 'tayf';
   nameEn: string;
   nameAr: string;
   status: AppStatus;
@@ -39,7 +39,7 @@ export const ECOSYSTEM_CONFIG = {
       nameEn: "Ahmed's Paper",
       nameAr: 'أحمد بيبر',
       status: 'live',
-      version: 'V3.1',
+      version: 'V3.2',
       accent: '#E60026',
       accentSoft: 'rgba(230, 0, 38, 0.14)',
       url: 'https://ahmed-paper.vercel.app/',
@@ -59,6 +59,19 @@ export const ECOSYSTEM_CONFIG = {
       fallbackUrl: 'https://qalamy.vercel.app',
       iconSrc: '/qalami-icon.png',
       iconFallbackSrc: '/qalami-icon.png',
+    },
+    {
+      id: 'tayf',
+      nameEn: 'Tayf',
+      nameAr: 'طَيف',
+      status: 'live',
+      version: 'V1.0',
+      accent: '#FFB800',
+      accentSoft: 'rgba(255, 184, 0, 0.14)',
+      url: 'https://tayf-seven.vercel.app/',
+      fallbackUrl: 'https://tayf-seven.vercel.app/',
+      iconSrc: '/tayf-icon.png',
+      iconFallbackSrc: '/tayf-icon.png',
     },
   ] satisfies EcosystemAppConfig[],
   socialLinks: [

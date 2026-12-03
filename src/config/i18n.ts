@@ -59,10 +59,12 @@ export interface TranslationDictionary {
   showcase: {
     sectionTitle: string;
     sectionSubtitle: string;
+    allAppsTab: string;
     upcomingBanner: string;
     apps: {
       'ahmeds-paper': AppCopy;
       qalami: AppCopy;
+      tayf: AppCopy;
     };
   };
   philosophy: {
@@ -139,6 +141,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     showcase: {
       sectionTitle: 'تطبيقات المنظومة',
       sectionSubtitle: 'أدوات متخصصة تعمل بكفاءة محلية على جهازك، بواجهات صافية وتركيز كامل على المهمة.',
+      allAppsTab: 'جميع التطبيقات',
       upcomingBanner: 'المزيد من أدوات ميرفا قيد التطوير...',
       apps: {
         'ahmeds-paper': {
@@ -165,6 +168,22 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
             'مساحة كتابة وتدوين نظيفة وهادئة لصياغة الأفكار والملاحظات والنصوص بتركيز تام دون تشتيت.',
           features: ['كتابة بلا تشتيت', 'حفظ محلي فوري', 'تنظيم مرن'],
           ctaLive: 'افتح قلمي',
+          ctaComingSoon: 'قريباً في المنظومة',
+        },
+        tayf: {
+          statusLive: 'متاح الآن',
+          statusComingSoon: 'قريباً',
+          title: 'طَيف — Tayf',
+          subtitle: 'Tayf',
+          description:
+            'استوديو التصميم الجرافيكي وتعديل الصور المتكامل بنظام الطبقات الاحترافي، التيبوغرافي العربي، والمحرك المتجهي الهجين (Vector) — يعمل محلياً 100%.',
+          features: [
+            'نظام الطبقات والدمج',
+            'تيبوغرافي عربي متقدم',
+            'محرك Vector هجين',
+            'تعديل صور غير تدميري',
+          ],
+          ctaLive: 'افتح طَيف',
           ctaComingSoon: 'قريباً في المنظومة',
         },
       },
@@ -255,6 +274,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     showcase: {
       sectionTitle: 'The Ecosystem',
       sectionSubtitle: 'Focused instruments engineered to run locally on your device with clarity and speed.',
+      allAppsTab: 'All Apps',
       upcomingBanner: 'More MIVRA tools are currently in development...',
       apps: {
         'ahmeds-paper': {
@@ -281,6 +301,22 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
             'A quiet, distraction-free writing and note-taking studio designed for drafting thoughts, manuscripts, and structured notes with total focus.',
           features: ['Distraction-free writing', 'Instant local save', 'Flexible organization'],
           ctaLive: 'Open Qalami',
+          ctaComingSoon: 'Coming Soon to MIVRA',
+        },
+        tayf: {
+          statusLive: 'Available Now',
+          statusComingSoon: 'Coming Soon',
+          title: 'Tayf',
+          subtitle: 'طَيف',
+          description:
+            'Local-first graphic design & photo retouching studio with multi-layer blending, Arabic typography, and hybrid vector editing.',
+          features: [
+            'Layer & Blend System',
+            'Arabic Typography',
+            'Hybrid Vector Engine',
+            'Non-Destructive Retouching',
+          ],
+          ctaLive: 'Launch Tayf',
           ctaComingSoon: 'Coming Soon to MIVRA',
         },
       },

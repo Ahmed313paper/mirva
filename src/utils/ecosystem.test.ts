@@ -42,10 +42,11 @@ test('rejects unsafe protocols and invalid URLs', () => {
   );
 });
 
-test("resolves Ahmed's Paper live URL and icon configuration", () => {
+test("resolves Ahmed's Paper V3.2 live URL and icon configuration", () => {
   const ahmedsPaper = ECOSYSTEM_CONFIG.apps.find((a) => a.id === 'ahmeds-paper')!;
   const resolved = resolveAppEntry(ahmedsPaper);
   assert.equal(resolved.effectiveStatus, 'live');
+  assert.equal(resolved.version, 'V3.2');
   assert.equal(resolved.resolvedUrl, 'https://ahmed-paper.vercel.app/');
   assert.equal(resolved.iconSrc, '/ahmed-paper-icon.png');
   assert.equal(resolved.iconFallbackSrc, '/ahmed-paper-icon.png');
@@ -61,6 +62,18 @@ test('resolves Qalami V1.0 as live with Sapphire Blue accent, icon, and URL', ()
   assert.equal(resolved.iconSrc, '/qalami-icon.png');
   assert.equal(TRANSLATIONS.ar.showcase.apps.qalami.statusLive, 'متاح الآن');
   assert.equal(TRANSLATIONS.en.showcase.apps.qalami.statusLive, 'Available Now');
+});
+
+test('resolves Tayf V1.0 as live with Solar-Gold #FFB800 accent, icon, and URL', () => {
+  const tayf = ECOSYSTEM_CONFIG.apps.find((a) => a.id === 'tayf')!;
+  const resolved = resolveAppEntry(tayf);
+  assert.equal(resolved.effectiveStatus, 'live');
+  assert.equal(resolved.version, 'V1.0');
+  assert.equal(resolved.accent, '#FFB800');
+  assert.equal(resolved.resolvedUrl, 'https://tayf-seven.vercel.app/');
+  assert.equal(resolved.iconSrc, '/tayf-icon.png');
+  assert.equal(TRANSLATIONS.ar.showcase.apps.tayf.features.length, 4);
+  assert.equal(TRANSLATIONS.en.showcase.apps.tayf.features.length, 4);
 });
 
 test('keeps app entry coming_soon if explicitly marked coming_soon', () => {
