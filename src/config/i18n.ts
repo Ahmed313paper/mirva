@@ -273,7 +273,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           ctaComingSoon: 'Coming Soon to MIVRA',
         },
         qalami: {
-          statusLive: 'Live Now',
+          statusLive: 'Available Now',
           statusComingSoon: 'Coming Soon',
           title: 'Qalami',
           subtitle: 'قلمي',

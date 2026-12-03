@@ -7,6 +7,7 @@ import {AhmedPaperIcon} from './AhmedPaperIcon';
 import {ContactEmailActions} from './ContactEmailActions';
 import {MivraStackedLockup} from './MivraEmblem';
 import {PWAInstallButton} from './PWAInstallButton';
+import {QalamiIcon} from './QalamiIcon';
 
 interface NavigationDrawerProps {
   open: boolean;
@@ -140,11 +141,7 @@ export const NavigationDrawer: React.FC<NavigationDrawerProps> = ({
                     {isAhmed ? (
                       <AhmedPaperIcon size="sm" />
                     ) : (
-                      <span
-                        className="h-2.5 w-2.5 shrink-0 rounded-full"
-                        style={{backgroundColor: app.accent}}
-                        aria-hidden="true"
-                      />
+                      <QalamiIcon size="sm" />
                     )}
                     <div className="flex min-w-0 flex-col">
                       <span className="truncate text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">

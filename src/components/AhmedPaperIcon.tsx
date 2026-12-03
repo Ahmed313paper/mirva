@@ -29,7 +29,11 @@ export const AhmedPaperIcon: React.FC<AhmedPaperIconProps> = ({
 
   const handleImgError = () => {
     setSrcStage((prev) => {
-      if (prev === 'primary' && ahmedConfig.iconFallbackSrc) {
+      if (
+        prev === 'primary' &&
+        ahmedConfig.iconFallbackSrc &&
+        ahmedConfig.iconFallbackSrc !== ahmedConfig.iconSrc
+      ) {
         return 'fallback';
       }
       return 'svg';
@@ -38,7 +42,7 @@ export const AhmedPaperIcon: React.FC<AhmedPaperIconProps> = ({
 
   return (
     <span
-      className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden bg-[#050708] border border-[#E60026]/30 shadow-[0_0_16px_rgba(230,0,38,0.16)] ${SIZE_MAP[size]} ${className}`}
+      className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden bg-[#E90305] border border-[#E60026]/35 shadow-[0_0_16px_rgba(230,0,38,0.18)] ${SIZE_MAP[size]} ${className}`}
     >
       {activeSrc ? (
         <img
@@ -46,32 +50,26 @@ export const AhmedPaperIcon: React.FC<AhmedPaperIconProps> = ({
           alt="Ahmed's Paper icon"
           referrerPolicy="no-referrer"
           onError={handleImgError}
-          className="h-full w-full scale-[1.36] object-cover select-none pointer-events-none"
+          className="h-full w-full object-cover select-none pointer-events-none"
         />
       ) : (
-        <svg viewBox="0 0 64 64" className="h-[82%] w-[82%]" fill="none" aria-hidden="true">
+        <svg viewBox="0 0 64 64" className="h-[80%] w-[80%]" fill="none" aria-hidden="true">
           <path
-            d="M16 14C16 11.8 17.8 10 20 10H38L48 20V50C48 52.2 46.2 54 44 54H20C17.8 54 16 52.2 16 50V14Z"
-            stroke="#F8FAFC"
-            strokeWidth="3"
+            d="M16 12H40L50 22V50H16V12Z"
+            stroke="#FFFFFF"
+            strokeWidth="3.5"
           />
-          <path d="M38 10V18C38 19.1 38.9 20 40 20H48L38 10Z" fill="#E60026" />
+          <path d="M40 12V22H50L40 12Z" fill="#FFFFFF" />
           <path
-            d="M17 41C27 34 39 27 44 33C46 36 42 40 34 42"
-            stroke="#E60026"
-            strokeWidth="3"
-            strokeLinecap="round"
-          />
-          <path
-            d="M21 43L33 21L35 41M25 35H34"
-            stroke="#F8FAFC"
-            strokeWidth="3.2"
+            d="M21 41C27 33 43 29 53 33M26 42L35 20L38 42"
+            stroke="#FFFFFF"
+            strokeWidth="3.5"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <rect x="47" y="25" width="4" height="4" fill="#E60026" />
-          <rect x="52" y="29" width="3.5" height="3.5" fill="#E60026" />
-          <rect x="33" y="42" width="18" height="9" rx="3" fill="#E60026" />
+          <rect x="9" y="45" width="4" height="4" fill="#FFFFFF" />
+          <rect x="14" y="47" width="5" height="5" fill="#FFFFFF" />
+          <rect x="9" y="52" width="5" height="5" fill="#FFFFFF" />
         </svg>
       )}
     </span>

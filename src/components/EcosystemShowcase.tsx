@@ -5,6 +5,7 @@ import {useReveal} from '../hooks/useReveal';
 import type {ResolvedEcosystemApp} from '../utils/ecosystem';
 import {AhmedPaperIcon} from './AhmedPaperIcon';
 import {AhmedsPaperMockup, QalamiMockup} from './AppPreviewMockups';
+import {QalamiIcon} from './QalamiIcon';
 
 interface EcosystemShowcaseProps {
   locale: Locale;
@@ -68,7 +69,11 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
                   <div className="flex flex-col justify-between gap-6 lg:col-span-6">
                     <div>
                       <div className="flex items-center gap-4">
-                        {isAhmed && <AhmedPaperIcon size="lg" />}
+                        {isAhmed ? (
+                          <AhmedPaperIcon size="lg" />
+                        ) : (
+                          <QalamiIcon size="lg" />
+                        )}
 
                         <div>
                           {/* Unboxed Metadata Line (Status · Version) */}
@@ -127,10 +132,11 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
                           href={app.resolvedUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 py-2.5 text-sm font-semibold text-white transition-opacity duration-150 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B0F10]"
-                          style={{
-                            backgroundColor: app.accent,
-                          }}
+                          className={`inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B0F10] ${
+                            isAhmed
+                              ? 'bg-[#E60026] hover:bg-[#cc0022] focus-visible:ring-[#E60026]'
+                              : 'bg-[#2563EB] hover:bg-[#3B82F6] focus-visible:ring-[#2563EB]'
+                          }`}
                         >
                           <span>{appCopy.ctaLive}</span>
                           <ExternalArrow

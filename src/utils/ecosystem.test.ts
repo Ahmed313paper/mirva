@@ -47,26 +47,29 @@ test("resolves Ahmed's Paper live URL and icon configuration", () => {
   const resolved = resolveAppEntry(ahmedsPaper);
   assert.equal(resolved.effectiveStatus, 'live');
   assert.equal(resolved.resolvedUrl, 'https://ahmed-paper.vercel.app/');
-  assert.ok(resolved.iconSrc?.includes('file_0000000089148243860d365f4b3e187a_d4a0080c.png'));
+  assert.equal(resolved.iconSrc, '/ahmed-paper-icon.png');
   assert.equal(resolved.iconFallbackSrc, '/ahmed-paper-icon.png');
 });
 
-test('resolves Qalami as coming_soon', () => {
+test('resolves Qalami V1.0 as live with Sapphire Blue accent, icon, and URL', () => {
   const qalami = ECOSYSTEM_CONFIG.apps.find((a) => a.id === 'qalami')!;
   const resolved = resolveAppEntry(qalami);
-  assert.equal(resolved.effectiveStatus, 'coming_soon');
-  assert.equal(resolved.resolvedUrl, null);
+  assert.equal(resolved.effectiveStatus, 'live');
+  assert.equal(resolved.version, 'V1.0');
+  assert.equal(resolved.accent, '#2563EB');
+  assert.equal(resolved.resolvedUrl, 'https://qalamy.vercel.app/');
+  assert.equal(resolved.iconSrc, '/qalami-icon.png');
+  assert.equal(TRANSLATIONS.ar.showcase.apps.qalami.statusLive, 'متاح الآن');
+  assert.equal(TRANSLATIONS.en.showcase.apps.qalami.statusLive, 'Available Now');
 });
 
-test('switches Qalami to live automatically when status is live and valid URL is configured', () => {
+test('keeps app entry coming_soon if explicitly marked coming_soon', () => {
   const qalami = ECOSYSTEM_CONFIG.apps.find((a) => a.id === 'qalami')!;
   const resolved = resolveAppEntry({
     ...qalami,
-    status: 'live',
-    url: 'https://qalami.mivra.app',
+    status: 'coming_soon',
   });
-  assert.equal(resolved.effectiveStatus, 'live');
-  assert.equal(resolved.resolvedUrl, 'https://qalami.mivra.app/');
+  assert.equal(resolved.effectiveStatus, 'coming_soon');
 });
 
 test('configures official MIVRA contact email', () => {
