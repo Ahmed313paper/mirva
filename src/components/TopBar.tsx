@@ -30,9 +30,10 @@ export const TopBar: React.FC<TopBarProps> = ({
   onOpenDrawer,
   onNavigateSection,
 }) => {
-  const navItems = [
+  const navItems: {id: string; label: string; isGame?: boolean}[] = [
     {id: 'home', label: copy.nav.home},
     {id: 'apps', label: copy.nav.apps},
+    {id: 'mivra-quest', label: copy.nav.games, isGame: true},
     {id: 'philosophy', label: copy.nav.philosophy},
     {id: 'contact', label: copy.nav.contact},
   ];
@@ -68,9 +69,18 @@ export const TopBar: React.FC<TopBarProps> = ({
                 e.preventDefault();
                 onNavigateSection(item.id);
               }}
-              className="whitespace-nowrap shrink-0 text-sm font-medium text-slate-600 transition-colors duration-150 hover:text-[#0F172A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]"
+              className="inline-flex whitespace-nowrap shrink-0 items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors duration-150 hover:text-[#0F172A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]"
             >
-              {item.label}
+              <span>{item.label}</span>
+              {item.isGame && (
+                <span
+                  aria-hidden="true"
+                  className="relative flex h-2 w-2 items-center justify-center"
+                >
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#A855F7] opacity-65" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-gradient-to-tr from-[#00B87C] to-[#A855F7]" />
+                </span>
+              )}
             </a>
           ))}
         </nav>

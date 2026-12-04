@@ -47,10 +47,10 @@ export const TayfIcon: React.FC<TayfIconProps> = ({
       {activeSrc ? (
         <img
           src={activeSrc}
-          alt="Tayf icon"
+          alt="طَيف - Tayf"
           referrerPolicy="no-referrer"
           onError={handleImgError}
-          className="h-full w-full scale-[1.06] object-cover select-none pointer-events-none"
+          className="h-full w-full object-cover select-none pointer-events-none"
         />
       ) : (
         <svg viewBox="0 0 64 64" className="h-[80%] w-[80%]" fill="none" aria-hidden="true">

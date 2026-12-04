@@ -198,3 +198,10 @@ test('ambient music preference defaults to true and persists across toggles safe
   assert.doesNotThrow(() => persistMusicPreference(false, throwingStorage));
 });
 
+test('configures bilingual Games navigation labels and MIVRA Quest URL', async () => {
+  assert.equal(TRANSLATIONS.ar.nav.games, 'الألعاب');
+  assert.equal(TRANSLATIONS.en.nav.games, 'Games');
+  const mod = await import('../components/MivraQuestShowcase');
+  assert.equal(mod.MIVRA_QUEST_URL, 'https://mirvax-quest.vercel.app');
+});
+

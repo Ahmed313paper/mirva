@@ -49,9 +49,10 @@ export const NavigationDrawer: React.FC<NavigationDrawerProps> = ({
     };
   }, [open, onClose]);
 
-  const navLinks = [
+  const navLinks: {id: string; label: string; isGame?: boolean}[] = [
     {id: 'home', label: copy.nav.home},
     {id: 'apps', label: copy.nav.apps},
+    {id: 'mivra-quest', label: copy.nav.games, isGame: true},
     {id: 'philosophy', label: copy.nav.philosophy},
     {id: 'contact', label: copy.nav.contact},
   ];
@@ -119,9 +120,15 @@ export const NavigationDrawer: React.FC<NavigationDrawerProps> = ({
                   onNavigateSection(link.id);
                   onClose();
                 }}
-                className="flex min-h-[38px] items-center rounded-xl px-3 text-sm font-medium text-[#0F172A] transition-colors duration-150 hover:bg-slate-900/[0.04] hover:text-[#059669] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] dark:text-[#F8FAFC] dark:hover:bg-white/[0.05] dark:hover:text-[#10B981]"
+                className="flex min-h-[38px] items-center justify-between rounded-xl px-3 text-sm font-medium text-[#0F172A] transition-colors duration-150 hover:bg-slate-900/[0.04] hover:text-[#059669] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] dark:text-[#F8FAFC] dark:hover:bg-white/[0.05] dark:hover:text-[#10B981]"
               >
-                {link.label}
+                <span>{link.label}</span>
+                {link.isGame && (
+                  <span
+                    aria-hidden="true"
+                    className="h-2 w-2 rounded-full bg-gradient-to-tr from-[#00B87C] to-[#A855F7] shadow-[0_0_8px_#A855F7]"
+                  />
+                )}
               </a>
             ))}
           </nav>

@@ -18,6 +18,7 @@ export interface TranslationDictionary {
   nav: {
     home: string;
     apps: string;
+    games: string;
     philosophy: string;
     contact: string;
   };
@@ -99,6 +100,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     nav: {
       home: 'الرئيسية',
       apps: 'التطبيقات',
+      games: 'الألعاب',
       philosophy: 'فلسفة ميرفا',
       contact: 'تواصل معنا',
     },
@@ -232,6 +234,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     nav: {
       home: 'Home',
       apps: 'Apps',
+      games: 'Games',
       philosophy: 'Philosophy',
       contact: 'Contact',
     },

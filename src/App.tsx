@@ -3,6 +3,7 @@ import {EcosystemShowcase} from './components/EcosystemShowcase';
 import {Footer} from './components/Footer';
 import {HeroSection} from './components/HeroSection';
 import {MivraCubeParticles} from './components/MivraCubeParticles';
+import {MivraQuestShowcase} from './components/MivraQuestShowcase';
 import {NavigationDrawer} from './components/NavigationDrawer';
 import {OfflineIndicator} from './components/OfflineIndicator';
 import {PhilosophySection} from './components/PhilosophySection';
@@ -273,6 +274,7 @@ export default function App() {
             copy={copy}
             apps={resolvedApps}
           />
+          <MivraQuestShowcase locale={locale} theme={theme} />
           <PhilosophySection copy={copy} />
         </main>
 
