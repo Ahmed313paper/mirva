@@ -5,7 +5,13 @@ import type {Locale, TranslationDictionary} from '../config/i18n';
 import {useReveal} from '../hooks/useReveal';
 import type {ResolvedEcosystemApp} from '../utils/ecosystem';
 import {AhmedPaperIcon} from './AhmedPaperIcon';
-import {AhmedsPaperMockup, QalamiMockup, TayfMockup} from './AppPreviewMockups';
+import {
+  AhmedsPaperMockup,
+  MiqyasMockup,
+  QalamiMockup,
+  TayfMockup,
+} from './AppPreviewMockups';
+import {MiqyasIcon} from './MiqyasIcon';
 import {QalamiIcon} from './QalamiIcon';
 import {TayfIcon} from './TayfIcon';
 
@@ -13,6 +19,7 @@ interface EcosystemShowcaseProps {
   locale: Locale;
   copy: TranslationDictionary;
   apps: ResolvedEcosystemApp[];
+  onOpenDownload?: (app: ResolvedEcosystemApp) => void;
 }
 
 type AppTabFilter = 'all' | EcosystemAppConfig['id'];
@@ -21,6 +28,7 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
   locale,
   copy,
   apps,
+  onOpenDownload,
 }) => {
   const isRtl = locale === 'ar';
   const ExternalArrow = isRtl ? ArrowUpLeft : ArrowUpRight;
@@ -111,16 +119,22 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
             const isLive = app.effectiveStatus === 'live' && !!app.resolvedUrl;
             const isAhmed = app.id === 'ahmeds-paper';
             const isTayf = app.id === 'tayf';
+            const isMiqyas = app.id === 'miqyas';
+            const displayVersion = app.version;
 
             const cardBorderClasses = isTayf
               ? 'border-[#FFB800]/30 hover:border-[#FFB800]/60 dark:border-[#FFB800]/30 dark:hover:border-[#FFB800]/60'
-              : 'border-slate-900/10 hover:border-slate-900/20 dark:border-white/[0.07] dark:hover:border-white/[0.15]';
+              : isMiqyas
+                ? 'border-[#7C3AED]/30 hover:border-[#8B5CF6]/60 dark:border-[#7C3AED]/35 dark:hover:border-[#8B5CF6]/65'
+                : 'border-slate-900/10 hover:border-slate-900/20 dark:border-white/[0.07] dark:hover:border-white/[0.15]';
 
             const ctaClasses = isAhmed
               ? 'bg-[#E60026] text-white hover:bg-[#cc0022] focus-visible:ring-[#E60026]'
               : isTayf
                 ? 'bg-[#FFB800] text-[#09090B] hover:bg-[#FFC72C] focus-visible:ring-[#FFB800]'
-                : 'bg-[#2563EB] text-white hover:bg-[#3B82F6] focus-visible:ring-[#2563EB]';
+                : isMiqyas
+                  ? 'bg-[#7C3AED] text-white hover:bg-[#8B5CF6] focus-visible:ring-[#7C3AED]'
+                  : 'bg-[#2563EB] text-white hover:bg-[#3B82F6] focus-visible:ring-[#2563EB]';
 
             return (
               <article
@@ -147,6 +161,8 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
                           <AhmedPaperIcon size="lg" />
                         ) : isTayf ? (
                           <TayfIcon size="lg" />
+                        ) : isMiqyas ? (
+                          <MiqyasIcon size="lg" />
                         ) : (
                           <QalamiIcon size="lg" />
                         )}
@@ -160,13 +176,15 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
                               aria-hidden="true"
                             />
                             <span>
-                              {isLive
+                              {isLive || app.hasApkDownload
                                 ? appCopy.statusLive
                                 : appCopy.statusComingSoon}
                             </span>
                             <span aria-hidden="true">·</span>
-                            <span className="font-mono-tabular">
-                              {app.version}
+                            <span
+                              className={`font-mono-tabular ${isMiqyas ? 'font-semibold text-[#7C3AED] dark:text-[#A78BFA]' : ''}`}
+                            >
+                              {displayVersion}
                             </span>
                           </div>
 
@@ -174,6 +192,12 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
                           <h3 className="mt-1.5 text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl dark:text-[#F8FAFC]">
                             {appCopy.title}
                           </h3>
+
+                          {isMiqyas && (
+                            <p className="mt-1 text-xs font-semibold text-[#7C3AED] dark:text-[#A78BFA]">
+                              {appCopy.subtitle}
+                            </p>
+                          )}
                         </div>
                       </div>
 
@@ -185,7 +209,7 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
                       {/* Clean Micro-Features */}
                       <ul
                         className={`mt-6 grid gap-2 ${
-                          appCopy.features.length === 4
+                          appCopy.features.length === 4 || appCopy.features.length === 6
                             ? 'grid-cols-1 sm:grid-cols-2'
                             : 'grid-cols-1 sm:grid-cols-3'
                         }`}
@@ -193,7 +217,11 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
                         {appCopy.features.map((feat) => (
                           <li
                             key={feat}
-                            className="rounded-md border border-slate-900/10 bg-slate-50 px-3 py-1.5 text-center text-xs font-medium text-slate-700 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-slate-300"
+                            className={`rounded-md border px-3 py-1.5 text-center text-xs font-medium ${
+                              isMiqyas
+                                ? 'border-[#7C3AED]/15 bg-[#7C3AED]/[0.04] text-slate-700 dark:border-[#8B5CF6]/20 dark:bg-[#7C3AED]/[0.08] dark:text-slate-200'
+                                : 'border-slate-900/10 bg-slate-50 text-slate-700 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-slate-300'
+                            }`}
                           >
                             {feat}
                           </li>
@@ -208,6 +236,7 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
                           href={app.resolvedUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          data-testid={`${app.id}-launch-btn`}
                           className={`inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B0F10] ${ctaClasses}`}
                         >
                           <span>{appCopy.ctaLive}</span>
@@ -234,6 +263,8 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
                       <AhmedsPaperMockup locale={locale} />
                     ) : isTayf ? (
                       <TayfMockup locale={locale} />
+                    ) : isMiqyas ? (
+                      <MiqyasMockup locale={locale} />
                     ) : (
                       <QalamiMockup locale={locale} />
                     )}

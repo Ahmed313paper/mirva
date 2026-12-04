@@ -1,17 +1,20 @@
 export type AppStatus = 'live' | 'coming_soon';
 
 export interface EcosystemAppConfig {
-  id: 'ahmeds-paper' | 'qalami' | 'tayf';
+  id: 'ahmeds-paper' | 'qalami' | 'tayf' | 'miqyas';
   nameEn: string;
   nameAr: string;
   status: AppStatus;
   version: string;
   accent: string;
+  accentHover?: string;
   accentSoft: string;
   url: string;
   fallbackUrl?: string;
   iconSrc?: string;
   iconFallbackSrc?: string;
+  hasApkDownload?: boolean;
+  releaseKeywords?: string[];
 }
 
 export interface SocialLinkConfig {
@@ -32,6 +35,10 @@ export const ECOSYSTEM_CONFIG = {
   },
   contact: {
     email: 'dae55ser@gmail.com',
+  },
+  releases: {
+    apiUrl: 'https://api.github.com/repos/Ahmed313paper/mivra-releases/releases',
+    fallbackPageUrl: 'https://github.com/Ahmed313paper/mivra-releases/releases',
   },
   apps: [
     {
@@ -72,6 +79,21 @@ export const ECOSYSTEM_CONFIG = {
       fallbackUrl: 'https://tayf-seven.vercel.app/',
       iconSrc: '/tayf-icon.png',
       iconFallbackSrc: '/tayf-icon.png',
+    },
+    {
+      id: 'miqyas',
+      nameEn: 'Miqyas',
+      nameAr: 'مِقياس',
+      status: 'live',
+      version: 'V1.2',
+      accent: '#7C3AED',
+      accentHover: '#8B5CF6',
+      accentSoft: 'rgba(124, 58, 237, 0.16)',
+      url: 'https://miqyasx.vercel.app/',
+      fallbackUrl: 'https://miqyasx.vercel.app/',
+      iconSrc: '/assets/aistudio/1796414593440.jpg_b1753725.jpeg',
+      iconFallbackSrc: '/assets/aistudio/1796414593440.jpg_b1753725.jpeg',
+      releaseKeywords: ['miqyas', 'مقياس'],
     },
   ] satisfies EcosystemAppConfig[],
   socialLinks: [

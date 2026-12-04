@@ -24,6 +24,11 @@ import {
   resolveActiveSocialLinks,
   resolveAppEntry,
 } from './ecosystem';
+import {
+  detectClientPlatform,
+  findMatchingAppRelease,
+  formatReleaseVersion,
+} from './githubReleases';
 
 test('detects Arabic template placeholders and empty URLs', () => {
   assert.equal(isPlaceholderOrEmptyUrl('[ضع_رابط_احمد_بيبر_هنا]'), true);
@@ -204,4 +209,95 @@ test('configures bilingual Games navigation labels and MIVRA Quest URL', async (
   const mod = await import('../components/MivraQuestShowcase');
   assert.equal(mod.MIVRA_QUEST_URL, 'https://mirvax-quest.vercel.app');
 });
+
+test('configures Miqyas V1.2 with Royal Purple #7C3AED/#8B5CF6 palette, live URL, local icon, and bilingual features', () => {
+  const miqyas = ECOSYSTEM_CONFIG.apps.find((a) => a.id === 'miqyas')!;
+  assert.ok(miqyas);
+  const resolved = resolveAppEntry(miqyas);
+  assert.equal(resolved.effectiveStatus, 'live');
+  assert.equal(resolved.resolvedUrl, 'https://miqyasx.vercel.app/');
+  assert.equal(miqyas.version, 'V1.2');
+  assert.equal(miqyas.accent, '#7C3AED');
+  assert.equal(miqyas.accentHover, '#8B5CF6');
+  assert.equal(miqyas.iconSrc, '/assets/aistudio/1796414593440.jpg_b1753725.jpeg');
+
+  assert.equal(TRANSLATIONS.ar.showcase.apps.miqyas.title, 'مِقياس — Miqyas');
+  assert.equal(TRANSLATIONS.en.showcase.apps.miqyas.title, 'Miqyas');
+  assert.equal(TRANSLATIONS.ar.showcase.apps.miqyas.features.length, 6);
+  assert.equal(TRANSLATIONS.en.showcase.apps.miqyas.features.length, 6);
+  assert.equal(TRANSLATIONS.ar.showcase.apps.miqyas.ctaLive, 'افتح مقياس');
+  assert.equal(TRANSLATIONS.en.showcase.apps.miqyas.ctaLive, 'Open Miqyas');
+});
+
+test('matches Miqyas GitHub Releases and falls back cleanly when absent', () => {
+  assert.equal(formatReleaseVersion('miqyas-v1.2'), 'V1.2');
+  assert.equal(formatReleaseVersion('v1.3.1'), 'V1.3.1');
+
+  const matched = findMatchingAppRelease(
+    [
+      {
+        tag_name: 'qalami-v1.0',
+        name: 'Qalami V1.0',
+        html_url: 'https://github.com/Ahmed313paper/mivra-releases/releases/tag/qalami-v1.0',
+        assets: [
+          {
+            name: 'qalami-v1.0.apk',
+            browser_download_url: 'https://example.com/qalami.apk',
+          },
+        ],
+      },
+      {
+        tag_name: 'miqyas-v1.2',
+        name: 'Miqyas V1.2',
+        html_url: 'https://github.com/Ahmed313paper/mivra-releases/releases/tag/miqyas-v1.2',
+        assets: [
+          {
+            name: 'miqyas-v1.2.apk',
+            browser_download_url: 'https://example.com/miqyas-v1.2.apk',
+          },
+        ],
+      },
+    ],
+    ['miqyas', 'مقياس']
+  );
+
+  assert.equal(matched.version, 'V1.2');
+  assert.equal(matched.apkUrl, 'https://example.com/miqyas-v1.2.apk');
+  assert.equal(
+    matched.releaseUrl,
+    'https://github.com/Ahmed313paper/mivra-releases/releases/tag/miqyas-v1.2'
+  );
+
+  const fallback = findMatchingAppRelease([], ['miqyas']);
+  assert.equal(fallback.version, null);
+  assert.equal(fallback.apkUrl, null);
+  assert.equal(
+    fallback.releaseUrl,
+    'https://github.com/Ahmed313paper/mivra-releases/releases'
+  );
+});
+
+test('detects Android/HarmonyOS, iOS/iPadOS, and Desktop platforms for download instructions', () => {
+  assert.equal(
+    detectClientPlatform('Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36'),
+    'android'
+  );
+  assert.equal(
+    detectClientPlatform('Mozilla/5.0 (Linux; HarmonyOS 4.0; HUAWEI) AppleWebKit/537.36'),
+    'android'
+  );
+  assert.equal(
+    detectClientPlatform('Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X)'),
+    'ios'
+  );
+  assert.equal(
+    detectClientPlatform('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 'MacIntel', 5),
+    'ios'
+  );
+  assert.equal(
+    detectClientPlatform('Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/125.0.0.0'),
+    'desktop'
+  );
+});
+
 

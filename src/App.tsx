@@ -1,4 +1,5 @@
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
+import {AppDownloadModal} from './components/AppDownloadModal';
 import {EcosystemShowcase} from './components/EcosystemShowcase';
 import {Footer} from './components/Footer';
 import {HeroSection} from './components/HeroSection';
@@ -19,6 +20,7 @@ import {
   detectAppleMobileDevice,
   resolveActiveSocialLinks,
   resolveAppEntry,
+  type ResolvedEcosystemApp,
 } from './utils/ecosystem';
 
 function readInitialLocale(): Locale {
@@ -41,6 +43,8 @@ export default function App() {
   const [locale, setLocale] = useState<Locale>(readInitialLocale);
   const [theme, setTheme] = useState<ThemeMode>(readInitialTheme);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [downloadModalApp, setDownloadModalApp] =
+    useState<ResolvedEcosystemApp | null>(null);
   const [isMusicEnabled, setIsMusicEnabled] = useState<boolean>(
     readInitialMusicPreference
   );
@@ -265,6 +269,7 @@ export default function App() {
           apps={resolvedApps}
           onClose={() => setDrawerOpen(false)}
           onNavigateSection={handleNavigateSection}
+          onOpenDownload={setDownloadModalApp}
         />
 
         <main>
@@ -273,6 +278,7 @@ export default function App() {
             locale={locale}
             copy={copy}
             apps={resolvedApps}
+            onOpenDownload={setDownloadModalApp}
           />
           <MivraQuestShowcase locale={locale} theme={theme} />
           <PhilosophySection copy={copy} />
@@ -283,6 +289,14 @@ export default function App() {
           copy={copy}
           apps={resolvedApps}
           socialLinks={activeSocialLinks}
+          onOpenDownload={setDownloadModalApp}
+        />
+
+        <AppDownloadModal
+          app={downloadModalApp}
+          locale={locale}
+          copy={copy}
+          onClose={() => setDownloadModalApp(null)}
         />
 
         <OfflineIndicator copy={copy} />

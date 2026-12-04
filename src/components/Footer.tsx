@@ -15,6 +15,7 @@ interface FooterProps {
   copy: TranslationDictionary;
   apps: ResolvedEcosystemApp[];
   socialLinks: ResolvedSocialLink[];
+  onOpenDownload?: (app: ResolvedEcosystemApp) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
@@ -22,6 +23,7 @@ export const Footer: React.FC<FooterProps> = ({
   copy,
   apps,
   socialLinks,
+  onOpenDownload,
 }) => {
   const isRtl = locale === 'ar';
   const ExternalArrow = isRtl ? ArrowUpLeft : ArrowUpRight;
@@ -80,6 +82,19 @@ export const Footer: React.FC<FooterProps> = ({
                     <span>{label}</span>
                     <ExternalArrow className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
+                );
+              }
+              if (app.hasApkDownload && onOpenDownload) {
+                return (
+                  <button
+                    key={app.id}
+                    type="button"
+                    onClick={() => onOpenDownload(app)}
+                    className="inline-flex items-center gap-1.5 font-medium text-[#7C3AED] transition-colors hover:text-[#8B5CF6] dark:text-[#A78BFA] dark:hover:text-[#C4B5FD]"
+                  >
+                    <span>{label}</span>
+                    <ExternalArrow className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
                 );
               }
               return (

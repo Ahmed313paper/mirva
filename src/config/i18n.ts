@@ -66,7 +66,31 @@ export interface TranslationDictionary {
       'ahmeds-paper': AppCopy;
       qalami: AppCopy;
       tayf: AppCopy;
+      miqyas: AppCopy;
     };
+  };
+  downloads: {
+    buttonLabel: string;
+    modalTitlePrefix: string;
+    modalSubtitle: string;
+    closeLabel: string;
+    loadingRelease: string;
+    latestVersionLabel: string;
+    recommendedBadge: string;
+    androidTitle: string;
+    androidBody: string;
+    androidDirectCta: string;
+    androidFallbackCta: string;
+    iosTitle: string;
+    iosStep1: string;
+    iosStep2: string;
+    iosOpenWebCta: string;
+    desktopTitle: string;
+    desktopBody: string;
+    desktopInstallCta: string;
+    desktopFallbackNote: string;
+    releasesPageLink: string;
+    webUrlPendingNote: string;
   };
   philosophy: {
     sectionTitle: string;
@@ -188,7 +212,48 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           ctaLive: 'افتح طَيف',
           ctaComingSoon: 'قريباً في المنظومة',
         },
+        miqyas: {
+          statusLive: 'متاح الآن',
+          statusComingSoon: 'قريباً',
+          title: 'مِقياس — Miqyas',
+          subtitle: 'الرفيق الهندسي والحاسبة المعمارية المتكاملة',
+          description:
+            'تطبيق هندسي محلي بالكامل يجمع الحاسبة العلمية المتطورة (المعادلات، التفاضل والتكامل، والمصفوفات)، محرّك مقاييس الرسم، حلّال الدرج والمنحدرات، المساحات والحجوم، نسب البناء والفراغ، ومحوّل الوحدات العالمي — سريع وبدون إنترنت أو تتبع.',
+          features: [
+            'حاسبة علمية ومصفوفات (mathjs)',
+            'محرّك مقاييس الرسم (A0–A4)',
+            'حلّال الدرج والمنحدرات',
+            'المساحات ونسب البناء والفراغ',
+            'محوّل وحدات عالمي + مفكرة مشاريع',
+            'يعمل محلياً 100% بدون إنترنت',
+          ],
+          ctaLive: 'افتح مقياس',
+          ctaComingSoon: 'قريباً في المنظومة',
+        },
       },
+    },
+    downloads: {
+      buttonLabel: 'تحميل التطبيق',
+      modalTitlePrefix: 'مركز التحميل والتثبيت',
+      modalSubtitle: 'اختر الطريقة المناسبة لجهازك لتشغيل التطبيق محلياً وبدون إنترنت.',
+      closeLabel: 'إغلاق',
+      loadingRelease: 'جارٍ التحقق من أحدث إصدار...',
+      latestVersionLabel: 'الإصدار',
+      recommendedBadge: 'الموصى به لجهازك',
+      androidTitle: 'أندرويد وهارموني (Android / HarmonyOS APK)',
+      androidBody: 'ثبّت حزمة APK الرسمية للعمل المحلي السريع دون متصفح.',
+      androidDirectCta: 'تنزيل حزمة APK المباشرة',
+      androidFallbackCta: 'عرض الإصدارات على GitHub',
+      iosTitle: 'آيفون وآيباد (iOS / iPadOS — Safari)',
+      iosStep1: 'افتح التطبيق في متصفح Safari واضغط على زر المشاركة (Share).',
+      iosStep2: 'مرّر للأسفل واختر «إضافة إلى الشاشة الرئيسية» (Add to Home Screen).',
+      iosOpenWebCta: 'فتح نسخة الويب في Safari',
+      desktopTitle: 'سطح المكتب (Windows / macOS / Linux PWA)',
+      desktopBody: 'ثبّت التطبيق كتطبيق سطح مكتب مستقل عبر المتصفح (Chrome / Edge).',
+      desktopInstallCta: 'تثبيت تطبيق الويب (PWA)',
+      desktopFallbackNote: 'من شريط العنوان في Chrome أو Edge اضغط على أيقونة التثبيت (+).',
+      releasesPageLink: 'جميع إصدارات منظومة ميرفا على GitHub',
+      webUrlPendingNote: 'رابط نسخة الويب قيد التفعيل النهائي — يتوفر التحميل عبر حزمة APK.',
     },
     philosophy: {
       sectionTitle: 'فلسفة ميرفا',
@@ -322,7 +387,48 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           ctaLive: 'Launch Tayf',
           ctaComingSoon: 'Coming Soon to MIVRA',
         },
+        miqyas: {
+          statusLive: 'Available Now',
+          statusComingSoon: 'Coming Soon',
+          title: 'Miqyas',
+          subtitle: 'All-in-One Engineering & Architectural Companion',
+          description:
+            'An offline-first engineering suite combining a Casio-class scientific calculator (equations, calculus & matrices), architectural scale engine, stairs & ramps solver, areas & volumes, built-to-void zoning, and a global unit converter — fast, local, and zero-tracking.',
+          features: [
+            'Pro Calculator & Matrices',
+            'Architectural Scale Engine (A0–A4)',
+            'Stairs & Ramps Solver',
+            'Areas & Built-to-Void Zoning',
+            'Global Unit Converter & Project Log',
+            '100% Offline & Local Privacy',
+          ],
+          ctaLive: 'Open Miqyas',
+          ctaComingSoon: 'Coming Soon to MIVRA',
+        },
       },
+    },
+    downloads: {
+      buttonLabel: 'Download APK',
+      modalTitlePrefix: 'Downloads & Install Center',
+      modalSubtitle: 'Choose the right installation method for your device to run 100% offline.',
+      closeLabel: 'Close',
+      loadingRelease: 'Checking latest release...',
+      latestVersionLabel: 'Release',
+      recommendedBadge: 'Recommended for your device',
+      androidTitle: 'Android & HarmonyOS (APK)',
+      androidBody: 'Install the official standalone APK package for instant offline access.',
+      androidDirectCta: 'Download Direct APK',
+      androidFallbackCta: 'Open GitHub Releases',
+      iosTitle: 'iOS / iPadOS (Safari)',
+      iosStep1: 'Open the web app in Safari and tap the Share button in the toolbar.',
+      iosStep2: 'Scroll down and tap "Add to Home Screen".',
+      iosOpenWebCta: 'Open Web App in Safari',
+      desktopTitle: 'Desktop (Windows / macOS / Linux PWA)',
+      desktopBody: 'Install as a standalone offline desktop app via Chrome or Edge.',
+      desktopInstallCta: 'Install Desktop PWA',
+      desktopFallbackNote: 'Click the Install (+) icon in the Chrome or Edge address bar.',
+      releasesPageLink: 'View all MIVRA Releases on GitHub',
+      webUrlPendingNote: 'Web URL is being finalized — APK release download is available below.',
     },
     philosophy: {
       sectionTitle: 'Mivra Philosophy',

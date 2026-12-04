@@ -1,6 +1,7 @@
 import React from 'react';
 import type {Locale} from '../config/i18n';
 import {AhmedPaperIcon} from './AhmedPaperIcon';
+import {MiqyasIcon} from './MiqyasIcon';
 import {TayfIcon} from './TayfIcon';
 
 interface MockupProps {
@@ -251,6 +252,135 @@ export const TayfMockup: React.FC<MockupProps> = ({locale}) => {
       <div className="relative z-10 flex items-center justify-between px-1 text-[10px] text-slate-500">
         <span>{isRtl ? 'تعديل غير تدميري 100%' : '100% Non-Destructive'}</span>
         <span className="font-mono-tabular text-[#FFB800]">GPU · Local</span>
+      </div>
+    </div>
+  );
+};
+
+export const MiqyasMockup: React.FC<MockupProps> = ({locale}) => {
+  const isRtl = locale === 'ar';
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none select-none relative flex h-full min-h-[260px] w-full flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#07090B] p-4 shadow-inner"
+    >
+      {/* Subtle Royal Purple Ambient Corner Glow */}
+      <div
+        className="absolute -top-10 end-4 h-44 w-44 rounded-full opacity-25 blur-3xl"
+        style={{backgroundColor: '#7C3AED'}}
+      />
+
+      {/* Top Engineering Studio Toolbar */}
+      <div
+        dir="ltr"
+        className="relative z-10 flex items-center justify-between border-b border-white/[0.07] pb-2.5"
+      >
+        <div className="flex items-center gap-2">
+          <MiqyasIcon size="xs" />
+          <span className="font-latin text-[11px] font-medium text-slate-300">
+            Villa_Scale_1_100.mq
+          </span>
+        </div>
+        <div className="font-mono-tabular flex items-center gap-2.5 text-[10px] text-slate-400">
+          <span>A1 · 1:100</span>
+          <span className="text-white/20">|</span>
+          <span className="text-[#8B5CF6]">V1.2</span>
+        </div>
+      </div>
+
+      {/* Scientific Matrix Rail + Architectural Scale & Stairs Solver */}
+      <div className="relative z-10 my-3 grid flex-1 grid-cols-12 gap-3">
+        {/* Pro Calculator & Matrix Panel */}
+        <div className="col-span-5 hidden flex-col justify-between gap-2 border-e border-white/[0.06] pe-2.5 sm:flex">
+          <div className="rounded border border-[#7C3AED]/55 bg-[#120D1F] p-2">
+            <div className="font-mono-tabular text-[9px] text-[#A78BFA]">
+              {isRtl ? 'حاسبة علمية' : 'mathjs · CAS'}
+            </div>
+            <div
+              dir="ltr"
+              className="font-mono-tabular mt-1 text-[11px] font-semibold text-white"
+            >
+              ∫(x² + 4)dx
+            </div>
+            <div
+              dir="ltr"
+              className="font-mono-tabular mt-0.5 text-right text-[10px] text-[#8B5CF6]"
+            >
+              = 21.333
+            </div>
+          </div>
+
+          <div className="rounded border border-white/[0.06] bg-[#0D1013] p-2">
+            <div className="font-mono-tabular text-[9px] text-slate-400">
+              {isRtl ? 'المصفوفات 3×3' : 'Matrix 3×3'}
+            </div>
+            <div
+              dir="ltr"
+              className="font-mono-tabular mt-1 text-[10px] text-slate-300"
+            >
+              det[A] = 4.20
+            </div>
+          </div>
+        </div>
+
+        {/* Scale Engine & Stairs/Built-to-Void Canvas */}
+        <div className="col-span-12 flex flex-col justify-between rounded-lg border border-white/[0.07] bg-[#0F1216] p-3.5 sm:col-span-7">
+          <div className="flex items-center justify-between text-[10px]">
+            <span className="font-medium text-slate-300">
+              {isRtl ? 'حلّال الدرج والمقياس' : 'Scale & Stairs Solver'}
+            </span>
+            <span className="font-mono-tabular rounded bg-[#7C3AED]/20 px-1.5 py-0.5 text-[9px] font-semibold text-[#C4B5FD]">
+              1:50 · A2
+            </span>
+          </div>
+
+          {/* Stepped Architectural Staircase + 45° Geometry */}
+          <div className="my-2.5 flex items-end justify-between gap-3 rounded border border-[#7C3AED]/25 bg-[#090B0E] px-3 py-2.5">
+            <svg viewBox="0 0 88 42" className="h-10 w-24 shrink-0" fill="none">
+              <path
+                d="M6 36H22V28H38V20H54V12H70V4"
+                stroke="#8B5CF6"
+                strokeWidth="2.2"
+                strokeLinecap="square"
+              />
+              <path
+                d="M10 36L74 6"
+                stroke="#7C3AED"
+                strokeWidth="1.2"
+                strokeDasharray="3 3"
+              />
+              <rect x="74" y="30" width="4" height="4" fill="#FFFFFF" opacity="0.8" />
+              <rect x="80" y="33" width="3" height="3" fill="#8B5CF6" opacity="0.9" />
+            </svg>
+
+            <div className="font-mono-tabular text-end text-[9px] text-slate-300">
+              <div dir="ltr">17 × 28 cm</div>
+              <div className="text-[#A78BFA]">
+                <span dir="ltr">31.3°</span> · 18 {isRtl ? 'درجة' : 'steps'}
+              </div>
+            </div>
+          </div>
+
+          {/* Built-to-Void Zoning Ratio Bar */}
+          <div className="space-y-1">
+            <div className="flex items-center justify-between text-[9px] text-slate-400">
+              <span>{isRtl ? 'نسبة البناء والفراغ' : 'Built-to-Void Ratio'}</span>
+              <span dir="ltr" className="font-mono-tabular text-[#C4B5FD]">
+                62% / 38%
+              </span>
+            </div>
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
+              <div className="h-full w-[62%] rounded-full bg-gradient-to-r from-[#7C3AED] to-[#8B5CF6]" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Offline Status Strip */}
+      <div className="relative z-10 flex items-center justify-between px-1 text-[10px] text-slate-500">
+        <span>{isRtl ? 'محلي 100% · بدون إنترنت' : '100% Offline · Zero-Tracking'}</span>
+        <span className="font-mono-tabular text-[#8B5CF6]">A0–A4 · Units</span>
       </div>
     </div>
   );

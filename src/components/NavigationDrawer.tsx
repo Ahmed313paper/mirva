@@ -5,6 +5,7 @@ import type {Locale, TranslationDictionary} from '../config/i18n';
 import type {ResolvedEcosystemApp} from '../utils/ecosystem';
 import {AhmedPaperIcon} from './AhmedPaperIcon';
 import {ContactEmailActions} from './ContactEmailActions';
+import {MiqyasIcon} from './MiqyasIcon';
 import {MivraStackedLockup} from './MivraEmblem';
 import {PWAInstallButton} from './PWAInstallButton';
 import {QalamiIcon} from './QalamiIcon';
@@ -17,6 +18,7 @@ interface NavigationDrawerProps {
   apps: ResolvedEcosystemApp[];
   onClose: () => void;
   onNavigateSection: (sectionId: string) => void;
+  onOpenDownload?: (app: ResolvedEcosystemApp) => void;
 }
 
 export const NavigationDrawer: React.FC<NavigationDrawerProps> = ({
@@ -26,6 +28,7 @@ export const NavigationDrawer: React.FC<NavigationDrawerProps> = ({
   apps,
   onClose,
   onNavigateSection,
+  onOpenDownload,
 }) => {
   const isRtl = locale === 'ar';
   const ExternalArrow = isRtl ? ArrowUpLeft : ArrowUpRight;
@@ -143,6 +146,7 @@ export const NavigationDrawer: React.FC<NavigationDrawerProps> = ({
               const isLive = app.effectiveStatus === 'live' && !!app.resolvedUrl;
               const isAhmed = app.id === 'ahmeds-paper';
               const isTayf = app.id === 'tayf';
+              const isMiqyas = app.id === 'miqyas';
 
               const innerContent = (
                 <div className="flex w-full items-center justify-between gap-3">
@@ -151,20 +155,24 @@ export const NavigationDrawer: React.FC<NavigationDrawerProps> = ({
                       <AhmedPaperIcon size="sm" />
                     ) : isTayf ? (
                       <TayfIcon size="sm" />
+                    ) : isMiqyas ? (
+                      <MiqyasIcon size="sm" />
                     ) : (
                       <QalamiIcon size="sm" />
                     )}
-                    <div className="flex min-w-0 flex-col">
+                    <div className="flex min-w-0 flex-col text-start">
                       <span className="truncate text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
                         {isRtl ? app.nameAr : app.nameEn}
                       </span>
                       <span className="font-mono-tabular text-xs text-slate-500 dark:text-[#94A3B8]">
                         {app.version} ·{' '}
-                        {isLive ? appCopy.statusLive : appCopy.statusComingSoon}
+                        {isLive || app.hasApkDownload
+                          ? appCopy.statusLive
+                          : appCopy.statusComingSoon}
                       </span>
                     </div>
                   </div>
-                  {isLive && (
+                  {(isLive || app.hasApkDownload) && (
                     <ExternalArrow
                       className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-150 group-hover:text-[#10B981]"
                       aria-hidden="true"
@@ -184,6 +192,22 @@ export const NavigationDrawer: React.FC<NavigationDrawerProps> = ({
                   >
                     {innerContent}
                   </a>
+                );
+              }
+
+              if (app.hasApkDownload && onOpenDownload) {
+                return (
+                  <button
+                    key={app.id}
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onOpenDownload(app);
+                    }}
+                    className="group flex min-h-[54px] w-full items-center rounded-xl border border-[#7C3AED]/25 bg-white px-3.5 py-2.5 transition-colors duration-150 hover:border-[#8B5CF6]/55 dark:border-[#7C3AED]/30 dark:bg-[#0B0F10] dark:hover:border-[#8B5CF6]/60"
+                  >
+                    {innerContent}
+                  </button>
                 );
               }
 
