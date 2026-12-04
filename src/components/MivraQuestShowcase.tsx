@@ -1,5 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {Sparkles, X} from 'lucide-react';
+import {Download, Sparkles, X} from 'lucide-react';
 import type {Locale, ThemeMode} from '../config/i18n';
 import {useReveal} from '../hooks/useReveal';
 import {
@@ -8,6 +8,8 @@ import {
 } from '../utils/recolorPortrait';
 
 export const MIVRA_QUEST_URL = 'https://mirvax-quest.vercel.app';
+export const MIVRA_QUEST_APK_URL =
+  'https://github.com/Ahmed313paper/project/releases/download/v1.8/MIVRA.Quest.apk';
 
 interface MivraQuestShowcaseProps {
   locale: Locale;
@@ -1000,6 +1002,22 @@ export const MivraQuestShowcase: React.FC<MivraQuestShowcaseProps> = ({
                       className="pointer-events-none absolute -bottom-1 start-3 h-2 w-2 bg-[#E9D5FF] opacity-0 transition-all duration-300 group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100"
                     />
                     <span>{isRtl ? 'العب الآن ◀' : 'Play Now ▶'}</span>
+                  </a>
+
+                  <a
+                    href={MIVRA_QUEST_APK_URL}
+                    download="MIVRA.Quest.apk"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-testid="mivra-quest-download-apk"
+                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-[#00B87C]/40 bg-[#00B87C]/10 px-5 py-2.5 text-sm font-semibold text-[#047857] backdrop-blur-sm transition-all duration-150 hover:border-[#00B87C]/70 hover:bg-[#00B87C]/18 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00B87C] dark:border-[#00B87C]/45 dark:bg-[#00B87C]/14 dark:text-[#34D399] dark:hover:border-[#00B87C]/75 dark:hover:bg-[#00B87C]/22"
+                  >
+                    <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>
+                      {isRtl
+                        ? 'تحميل اللعبة — Android APK'
+                        : 'Download Game — Android APK'}
+                    </span>
                   </a>
 
                   <button
