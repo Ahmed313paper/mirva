@@ -67,6 +67,9 @@ export interface TranslationDictionary {
       qalami: AppCopy;
       tayf: AppCopy;
       miqyas: AppCopy;
+      nasag: AppCopy;
+      muhawwil: AppCopy;
+      dirham: AppCopy;
     };
   };
   downloads: {
@@ -228,6 +231,52 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
             'يعمل محلياً 100% بدون إنترنت',
           ],
           ctaLive: 'افتح مقياس',
+          ctaComingSoon: 'قريباً في المنظومة',
+        },
+        nasag: {
+          statusLive: 'متاح الآن',
+          statusComingSoon: 'قريباً',
+          title: 'نسق – Nasag',
+          subtitle: 'Nasag',
+          description:
+            'منظّم الوقت والمهام والعادات اليومية؛ مساحة هادئة لترتيب جدولك الدراسي والعملي، تتبّع الإنجاز، وجلسات التركيز العميق — يعمل محلياً 100% دون حسابات أو إشعارات مزعجة.',
+          features: [
+            'تنظيم المهام والروتين اليومي',
+            'مؤقت تركيز وإيقاع إنجاز',
+            'خصوصية محلية 100%',
+          ],
+          ctaLive: 'افتح نسق',
+          ctaComingSoon: 'قريباً في المنظومة',
+        },
+        muhawwil: {
+          statusLive: 'متاح الآن',
+          statusComingSoon: 'قريباً',
+          title: 'مُحوّل – Muhawwil',
+          subtitle: 'Muhawwil',
+          description:
+            'مختبر التحويل المركزي الشامل للصور والمستندات والوسائط؛ يضغط ويحوّل صيغ الصور وملفات PDF والصوتيات مباشرة داخل متصفحك بسرعة فائقة دون رفع أي ملف إلى خادم خارجي.',
+          features: [
+            'تحويل وضغط الصور (PNG/WEBP/ICO)',
+            'دمج وتقسيم وتحويل PDF',
+            'استخراج وتحويل الصوتيات',
+            'معالجة محلية 100% بدون رفع',
+          ],
+          ctaLive: 'افتح مُحوّل',
+          ctaComingSoon: 'قريباً في المنظومة',
+        },
+        dirham: {
+          statusLive: 'متاح الآن',
+          statusComingSoon: 'قريباً',
+          title: 'دِرهَم – Dirham',
+          subtitle: 'Dirham',
+          description:
+            'مدير المصاريف الشخصية والادخار والديون بخصوصية مطلقة؛ يحسب الحد اليومي الآمن للإنفاق، ويفصل حصالات الادخار وسجل الديون داخل جهازك فقط بلا ربط بنكي أو تتبع.',
+          features: [
+            'الحد اليومي الآمن للمصاريف',
+            'حصالات الادخار وسجل الديون',
+            'خصوصية مالية محلية 100%',
+          ],
+          ctaLive: 'افتح دِرهَم',
           ctaComingSoon: 'قريباً في المنظومة',
         },
       },
@@ -403,6 +452,52 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
             '100% Offline & Local Privacy',
           ],
           ctaLive: 'Open Miqyas',
+          ctaComingSoon: 'Coming Soon to MIVRA',
+        },
+        nasag: {
+          statusLive: 'Available Now',
+          statusComingSoon: 'Coming Soon',
+          title: 'Nasag',
+          subtitle: 'نسق',
+          description:
+            'Daily time, task, and habit organizer; a calm workspace to structure your schedule, track progress, and run deep focus sessions — 100% local with zero accounts or clutter.',
+          features: [
+            'Daily Tasks & Routines',
+            'Focus Timer & Rhythm',
+            '100% Local Privacy',
+          ],
+          ctaLive: 'Open Nasag',
+          ctaComingSoon: 'Coming Soon to MIVRA',
+        },
+        muhawwil: {
+          statusLive: 'Available Now',
+          statusComingSoon: 'Coming Soon',
+          title: 'Muhawwil',
+          subtitle: 'مُحوّل',
+          description:
+            'All-in-one local media and document conversion lab; compresses and converts images, PDFs, text, and audio directly inside your device without uploading a single byte.',
+          features: [
+            'Image & ICO Lab',
+            'PDF & Docs Studio',
+            'Local Audio & GIF',
+            '100% Offline Processing',
+          ],
+          ctaLive: 'Open Muhawwil',
+          ctaComingSoon: 'Coming Soon to MIVRA',
+        },
+        dirham: {
+          statusLive: 'Available Now',
+          statusComingSoon: 'Coming Soon',
+          title: 'Dirham',
+          subtitle: 'دِرهَم',
+          description:
+            'Private personal expense, savings pot, and debt ledger; calculates your safe daily spending limit and tracks debts offline on your device with zero bank linking.',
+          features: [
+            'Safe Daily Spend Limit',
+            'Savings Pots & Debt Ledger',
+            '100% Offline Privacy',
+          ],
+          ctaLive: 'Open Dirham',
           ctaComingSoon: 'Coming Soon to MIVRA',
         },
       },

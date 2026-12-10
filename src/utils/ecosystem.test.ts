@@ -300,4 +300,51 @@ test('detects Android/HarmonyOS, iOS/iPadOS, and Desktop platforms for download 
   );
 });
 
+test('orders all 7 ecosystem apps cleanly after Miqyas with live URLs, accents, and attached icons', () => {
+  assert.deepEqual(
+    ECOSYSTEM_CONFIG.apps.map((a) => a.id),
+    ['ahmeds-paper', 'qalami', 'tayf', 'miqyas', 'nasag', 'muhawwil', 'dirham']
+  );
+
+  const nasag = resolveAppEntry(ECOSYSTEM_CONFIG.apps.find((a) => a.id === 'nasag')!);
+  assert.equal(nasag.effectiveStatus, 'live');
+  assert.equal(nasag.version, 'V1.0');
+  assert.equal(nasag.accent, '#EA288C');
+  assert.equal(nasag.resolvedUrl, 'https://nasag-iota.vercel.app/');
+  assert.equal(nasag.iconSrc, '/assets/aistudio/1796421126804.jpg_5bfb077f.jpeg');
+  assert.equal(TRANSLATIONS.ar.showcase.apps.nasag.title, 'نسق – Nasag');
+  assert.equal(TRANSLATIONS.en.showcase.apps.nasag.title, 'Nasag');
+  assert.equal(TRANSLATIONS.ar.showcase.apps.nasag.features.length, 3);
+  assert.equal(TRANSLATIONS.en.showcase.apps.nasag.features.length, 3);
+  assert.equal(TRANSLATIONS.ar.showcase.apps.nasag.ctaLive, 'افتح نسق');
+  assert.equal(TRANSLATIONS.en.showcase.apps.nasag.ctaLive, 'Open Nasag');
+
+  const muhawwil = resolveAppEntry(ECOSYSTEM_CONFIG.apps.find((a) => a.id === 'muhawwil')!);
+  assert.equal(muhawwil.effectiveStatus, 'live');
+  assert.equal(muhawwil.version, 'V1.0');
+  assert.equal(muhawwil.accent, '#5B6472');
+  assert.equal(muhawwil.resolvedUrl, 'https://mhawwel.vercel.app/');
+  assert.equal(muhawwil.iconSrc, '/assets/aistudio/1796938876492_d22f548f.jpg');
+  assert.equal(TRANSLATIONS.ar.showcase.apps.muhawwil.title, 'مُحوّل – Muhawwil');
+  assert.equal(TRANSLATIONS.en.showcase.apps.muhawwil.title, 'Muhawwil');
+  assert.equal(TRANSLATIONS.ar.showcase.apps.muhawwil.features.length, 4);
+  assert.equal(TRANSLATIONS.en.showcase.apps.muhawwil.features.length, 4);
+  assert.equal(TRANSLATIONS.ar.showcase.apps.muhawwil.ctaLive, 'افتح مُحوّل');
+  assert.equal(TRANSLATIONS.en.showcase.apps.muhawwil.ctaLive, 'Open Muhawwil');
+
+  const dirham = resolveAppEntry(ECOSYSTEM_CONFIG.apps.find((a) => a.id === 'dirham')!);
+  assert.equal(dirham.effectiveStatus, 'live');
+  assert.equal(dirham.version, 'V1.0');
+  assert.equal(dirham.accent, '#52270A');
+  assert.equal(dirham.resolvedUrl, 'https://dirham-sand.vercel.app/');
+  assert.equal(dirham.iconSrc, '/assets/aistudio/1796931154945_c7f1bf42.jpg');
+  assert.equal(TRANSLATIONS.ar.showcase.apps.dirham.title, 'دِرهَم – Dirham');
+  assert.equal(TRANSLATIONS.en.showcase.apps.dirham.title, 'Dirham');
+  assert.equal(TRANSLATIONS.ar.showcase.apps.dirham.features.length, 3);
+  assert.equal(TRANSLATIONS.en.showcase.apps.dirham.features.length, 3);
+  assert.equal(TRANSLATIONS.ar.showcase.apps.dirham.ctaLive, 'افتح دِرهَم');
+  assert.equal(TRANSLATIONS.en.showcase.apps.dirham.ctaLive, 'Open Dirham');
+});
+
+
 

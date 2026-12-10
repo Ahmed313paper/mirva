@@ -5,8 +5,11 @@ import type {Locale, TranslationDictionary} from '../config/i18n';
 import type {ResolvedEcosystemApp} from '../utils/ecosystem';
 import {AhmedPaperIcon} from './AhmedPaperIcon';
 import {ContactEmailActions} from './ContactEmailActions';
+import {DirhamIcon} from './DirhamIcon';
 import {MiqyasIcon} from './MiqyasIcon';
 import {MivraStackedLockup} from './MivraEmblem';
+import {MuhawwilIcon} from './MuhawwilIcon';
+import {NasagIcon} from './NasagIcon';
 import {PWAInstallButton} from './PWAInstallButton';
 import {QalamiIcon} from './QalamiIcon';
 import {TayfIcon} from './TayfIcon';
@@ -147,6 +150,9 @@ export const NavigationDrawer: React.FC<NavigationDrawerProps> = ({
               const isAhmed = app.id === 'ahmeds-paper';
               const isTayf = app.id === 'tayf';
               const isMiqyas = app.id === 'miqyas';
+              const isNasag = app.id === 'nasag';
+              const isMuhawwil = app.id === 'muhawwil';
+              const isDirham = app.id === 'dirham';
 
               const innerContent = (
                 <div className="flex w-full items-center justify-between gap-3">
@@ -157,6 +163,12 @@ export const NavigationDrawer: React.FC<NavigationDrawerProps> = ({
                       <TayfIcon size="sm" />
                     ) : isMiqyas ? (
                       <MiqyasIcon size="sm" />
+                    ) : isNasag ? (
+                      <NasagIcon size="sm" />
+                    ) : isMuhawwil ? (
+                      <MuhawwilIcon size="sm" />
+                    ) : isDirham ? (
+                      <DirhamIcon size="sm" />
                     ) : (
                       <QalamiIcon size="sm" />
                     )}

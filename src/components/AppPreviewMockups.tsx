@@ -1,7 +1,10 @@
 import React from 'react';
 import type {Locale} from '../config/i18n';
 import {AhmedPaperIcon} from './AhmedPaperIcon';
+import {DirhamIcon} from './DirhamIcon';
 import {MiqyasIcon} from './MiqyasIcon';
+import {MuhawwilIcon} from './MuhawwilIcon';
+import {NasagIcon} from './NasagIcon';
 import {TayfIcon} from './TayfIcon';
 
 interface MockupProps {
@@ -381,6 +384,283 @@ export const MiqyasMockup: React.FC<MockupProps> = ({locale}) => {
       <div className="relative z-10 flex items-center justify-between px-1 text-[10px] text-slate-500">
         <span>{isRtl ? 'محلي 100% · بدون إنترنت' : '100% Offline · Zero-Tracking'}</span>
         <span className="font-mono-tabular text-[#8B5CF6]">A0–A4 · Units</span>
+      </div>
+    </div>
+  );
+};
+
+export const NasagMockup: React.FC<MockupProps> = ({locale}) => {
+  const isRtl = locale === 'ar';
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none select-none relative flex h-full min-h-[260px] w-full flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#07090B] p-4 shadow-inner"
+    >
+      {/* Subtle Magenta Ambient Corner Glow */}
+      <div
+        className="absolute -top-10 end-4 h-44 w-44 rounded-full opacity-25 blur-3xl"
+        style={{backgroundColor: '#EA288C'}}
+      />
+
+      {/* Top Bar */}
+      <div
+        dir="ltr"
+        className="relative z-10 flex items-center justify-between border-b border-white/[0.07] pb-2.5"
+      >
+        <div className="flex items-center gap-2">
+          <NasagIcon size="xs" />
+          <span className="font-latin text-[11px] font-medium text-slate-300">
+            Daily_Rhythm.nasag
+          </span>
+        </div>
+        <div className="font-mono-tabular flex items-center gap-2 text-[10px] text-slate-400">
+          <span className="text-[#F472B6]">25:00</span>
+          <span className="rounded bg-[#EA288C]/20 px-1.5 py-0.5 text-[9px] font-semibold text-[#F9A8D4]">
+            V1.0
+          </span>
+        </div>
+      </div>
+
+      {/* Center: Focus Timer Bar & 3 Clean Task Check-Rows */}
+      <div className="relative z-10 my-3 flex flex-1 flex-col justify-between rounded-lg border border-white/[0.07] bg-[#0F1216] p-3.5">
+        {/* Focus Timer Progress */}
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between text-[10px]">
+            <span className="font-medium text-slate-300">
+              {isRtl ? 'جلسة تركيز عميق' : 'Deep Focus Session'}
+            </span>
+            <span dir="ltr" className="font-mono-tabular text-[#F472B6]">
+              18:40 / 25:00
+            </span>
+          </div>
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
+            <div className="h-full w-[74%] rounded-full bg-gradient-to-r from-[#EA288C] to-[#F472B6]" />
+          </div>
+        </div>
+
+        {/* 3 Clean Task Check-Rows */}
+        <div className="mt-3 space-y-2">
+          <div className="flex items-center justify-between rounded border border-[#EA288C]/35 bg-[#EA288C]/10 px-2.5 py-1.5 text-[10px]">
+            <div className="flex items-center gap-2">
+              <span className="flex h-3.5 w-3.5 items-center justify-center rounded bg-[#EA288C] text-[9px] font-bold text-white">
+                ✓
+              </span>
+              <span className="text-slate-200">
+                {isRtl ? 'مراجعة المحاضرة الصباحية' : 'Morning lecture review'}
+              </span>
+            </div>
+            <span className="font-mono-tabular text-[9px] text-[#F9A8D4]">08:30</span>
+          </div>
+
+          <div className="flex items-center justify-between rounded border border-white/[0.07] bg-[#0B0E12] px-2.5 py-1.5 text-[10px]">
+            <div className="flex items-center gap-2">
+              <span className="h-3.5 w-3.5 rounded border border-[#EA288C]/70" />
+              <span className="text-slate-300">
+                {isRtl ? 'كتابة ملخص الفصل الثالث' : 'Draft chapter 3 notes'}
+              </span>
+            </div>
+            <span className="font-mono-tabular text-[9px] text-slate-400">11:00</span>
+          </div>
+
+          <div className="flex items-center justify-between rounded border border-white/[0.06] bg-[#0B0E12] px-2.5 py-1.5 text-[10px] opacity-80">
+            <div className="flex items-center gap-2">
+              <span className="h-3.5 w-3.5 rounded border border-white/25" />
+              <span className="text-slate-400">
+                {isRtl ? 'تدوين العادات المسائية' : 'Evening habit check-in'}
+              </span>
+            </div>
+            <span className="font-mono-tabular text-[9px] text-slate-500">20:00</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Strip */}
+      <div className="relative z-10 flex items-center justify-between px-1 text-[10px] text-slate-500">
+        <span>{isRtl ? 'محلي • بدون إنترنت' : 'Local • Offline'}</span>
+        <span className="font-mono-tabular text-[#F472B6]">Focus • Flow</span>
+      </div>
+    </div>
+  );
+};
+
+export const MuhawwilMockup: React.FC<MockupProps> = ({locale}) => {
+  const isRtl = locale === 'ar';
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none select-none relative flex h-full min-h-[260px] w-full flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#07090B] p-4 shadow-inner"
+    >
+      {/* Subtle Titanium Silver Ambient Corner Glow */}
+      <div
+        className="absolute -top-10 end-4 h-44 w-44 rounded-full opacity-25 blur-3xl"
+        style={{backgroundColor: '#5B6472'}}
+      />
+
+      {/* Top Bar */}
+      <div
+        dir="ltr"
+        className="relative z-10 flex items-center justify-between border-b border-white/[0.07] pb-2.5"
+      >
+        <div className="flex items-center gap-2">
+          <MuhawwilIcon size="xs" />
+          <span className="font-latin text-[11px] font-medium text-slate-300">
+            Batch_Convert.zip
+          </span>
+        </div>
+        <div className="font-mono-tabular flex items-center gap-2 text-[10px] text-slate-300">
+          <span className="rounded bg-[#5B6472]/30 px-1.5 py-0.5 text-[9px] font-semibold text-slate-200">
+            -78%
+          </span>
+          <span className="rounded border border-white/[0.1] bg-white/[0.05] px-1.5 py-0.5 text-[9px] text-[#94A3B8]">
+            V1.0
+          </span>
+        </div>
+      </div>
+
+      {/* Center: Format Conversion Schematic & Compression Bar */}
+      <div className="relative z-10 my-3 flex flex-1 flex-col justify-between rounded-lg border border-white/[0.07] bg-[#0F1216] p-3.5">
+        <div
+          dir="ltr"
+          className="flex items-center justify-between gap-2 rounded-lg border border-[#5B6472]/40 bg-[#090B0E] px-3 py-3"
+        >
+          <div className="flex flex-col items-center rounded border border-white/[0.1] bg-[#14181E] px-3 py-2">
+            <span className="font-mono-tabular text-xs font-bold text-slate-200">PNG</span>
+            <span className="font-mono-tabular text-[9px] text-slate-400">4.8 MB</span>
+          </div>
+
+          <div className="flex flex-col items-center gap-1">
+            <span className="font-mono-tabular text-sm font-bold text-[#94A3B8]">➔</span>
+            <span className="font-mono-tabular text-[9px] text-[#94A3B8]">WEBP · 92%</span>
+          </div>
+
+          <div className="flex flex-col items-center rounded border border-[#94A3B8]/45 bg-[#5B6472]/25 px-3 py-2">
+            <span className="font-mono-tabular text-xs font-bold text-white">WEBP</span>
+            <span className="font-mono-tabular text-[9px] text-slate-300">1.05 MB</span>
+          </div>
+        </div>
+
+        {/* Mini Format Pills */}
+        <div className="my-2.5 flex items-center justify-between gap-1.5 text-[9px] text-slate-400">
+          <span className="rounded border border-white/[0.08] bg-white/[0.03] px-2 py-1 font-mono-tabular">
+            ICO
+          </span>
+          <span className="rounded border border-white/[0.08] bg-white/[0.03] px-2 py-1 font-mono-tabular">
+            PDF Merge
+          </span>
+          <span className="rounded border border-white/[0.08] bg-white/[0.03] px-2 py-1 font-mono-tabular">
+            MP3 / WAV
+          </span>
+        </div>
+
+        {/* Compression Ratio Bar */}
+        <div className="space-y-1">
+          <div className="flex items-center justify-between text-[9px] text-slate-400">
+            <span>{isRtl ? 'نسبة الضغط الفوري' : 'Instant Compression'}</span>
+            <span dir="ltr" className="font-mono-tabular text-[#94A3B8]">
+              78% saved
+            </span>
+          </div>
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
+            <div className="h-full w-[78%] rounded-full bg-gradient-to-r from-[#5B6472] to-[#94A3B8]" />
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Strip */}
+      <div className="relative z-10 flex items-center justify-between px-1 text-[10px] text-slate-500">
+        <span>{isRtl ? 'محلي • 0 بايت مرفوع' : 'Local • 0 Bytes Uploaded'}</span>
+        <span className="font-mono-tabular text-[#94A3B8]">Client-Side Engine</span>
+      </div>
+    </div>
+  );
+};
+
+export const DirhamMockup: React.FC<MockupProps> = ({locale}) => {
+  const isRtl = locale === 'ar';
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none select-none relative flex h-full min-h-[260px] w-full flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#07090B] p-4 shadow-inner"
+    >
+      {/* Subtle Warm Espresso/Amber Ambient Corner Glow */}
+      <div
+        className="absolute -top-10 end-4 h-44 w-44 rounded-full opacity-30 blur-3xl"
+        style={{backgroundColor: '#B45309'}}
+      />
+
+      {/* Top Bar */}
+      <div
+        dir="ltr"
+        className="relative z-10 flex items-center justify-between border-b border-white/[0.07] pb-2.5"
+      >
+        <div className="flex items-center gap-2">
+          <DirhamIcon size="xs" />
+          <span className="font-latin text-[11px] font-medium text-slate-300">
+            Monthly_Budget.db
+          </span>
+        </div>
+        <div className="font-mono-tabular flex items-center gap-2 text-[10px]">
+          <span className="rounded border border-[#B45309]/45 bg-[#52270A]/60 px-1.5 py-0.5 text-[9px] font-semibold text-[#FBBF24]">
+            {isRtl ? 'آمن' : 'Safe'}
+          </span>
+          <span className="rounded bg-white/[0.06] px-1.5 py-0.5 text-[9px] text-slate-300">
+            V1.0
+          </span>
+        </div>
+      </div>
+
+      {/* Center: Safe Daily Allowance Gauge & 3 Mini Metric Pills */}
+      <div className="relative z-10 my-3 flex flex-1 flex-col justify-between rounded-lg border border-white/[0.07] bg-[#0F1216] p-3.5">
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between text-[10px]">
+            <span className="font-medium text-slate-300">
+              {isRtl ? 'الحد اليومي الآمن' : 'Safe Daily Allowance'}
+            </span>
+            <span dir="ltr" className="font-mono-tabular font-semibold text-[#F59E0B]">
+              145 / 200
+            </span>
+          </div>
+          <div className="h-2 w-full overflow-hidden rounded-full bg-white/[0.08]">
+            <div className="h-full w-[72%] rounded-full bg-gradient-to-r from-[#7C3F18] via-[#B45309] to-[#F59E0B]" />
+          </div>
+        </div>
+
+        {/* Three Mini Metric Pills */}
+        <div className="mt-3 grid grid-cols-3 gap-2">
+          <div className="rounded border border-[#85441A]/45 bg-[#52270A]/35 p-2 text-center">
+            <div className="text-[9px] text-amber-200/80">
+              {isRtl ? 'اليوم' : 'Today'}
+            </div>
+            <div dir="ltr" className="font-mono-tabular mt-0.5 text-[11px] font-bold text-white">
+              55.0
+            </div>
+          </div>
+          <div className="rounded border border-white/[0.08] bg-[#0A0D10] p-2 text-center">
+            <div className="text-[9px] text-slate-400">
+              {isRtl ? 'مخزوني' : 'Savings'}
+            </div>
+            <div dir="ltr" className="font-mono-tabular mt-0.5 text-[11px] font-bold text-[#F59E0B]">
+              2,400
+            </div>
+          </div>
+          <div className="rounded border border-white/[0.08] bg-[#0A0D10] p-2 text-center">
+            <div className="text-[9px] text-slate-400">
+              {isRtl ? 'ديوني' : 'Debts'}
+            </div>
+            <div dir="ltr" className="font-mono-tabular mt-0.5 text-[11px] font-bold text-slate-200">
+              0.00
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Strip */}
+      <div className="relative z-10 flex items-center justify-between px-1 text-[10px] text-slate-500">
+        <span>{isRtl ? 'IndexedDB • محلي بالكامل' : 'IndexedDB • 100% Local'}</span>
+        <span className="font-mono-tabular text-[#D97706]">Zero Cloud</span>
       </div>
     </div>
   );

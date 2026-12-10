@@ -1,7 +1,7 @@
 export type AppStatus = 'live' | 'coming_soon';
 
 export interface EcosystemAppConfig {
-  id: 'ahmeds-paper' | 'qalami' | 'tayf' | 'miqyas';
+  id: 'ahmeds-paper' | 'qalami' | 'tayf' | 'miqyas' | 'nasag' | 'muhawwil' | 'dirham';
   nameEn: string;
   nameAr: string;
   status: AppStatus;
@@ -94,6 +94,48 @@ export const ECOSYSTEM_CONFIG = {
       iconSrc: '/assets/aistudio/1796414593440.jpg_b1753725.jpeg',
       iconFallbackSrc: '/assets/aistudio/1796414593440.jpg_b1753725.jpeg',
       releaseKeywords: ['miqyas', 'مقياس'],
+    },
+    {
+      id: 'nasag',
+      nameEn: 'Nasag',
+      nameAr: 'نسق',
+      status: 'live',
+      version: 'V1.0',
+      accent: '#EA288C',
+      accentHover: '#D61F7C',
+      accentSoft: 'rgba(234, 40, 140, 0.14)',
+      url: 'https://nasag-iota.vercel.app/',
+      fallbackUrl: 'https://nasag-iota.vercel.app/',
+      iconSrc: '/assets/aistudio/1796421126804.jpg_5bfb077f.jpeg',
+      iconFallbackSrc: '/assets/aistudio/1796421126804.jpg_5bfb077f.jpeg',
+    },
+    {
+      id: 'muhawwil',
+      nameEn: 'Muhawwil',
+      nameAr: 'محول',
+      status: 'live',
+      version: 'V1.0',
+      accent: '#5B6472',
+      accentHover: '#6B7585',
+      accentSoft: 'rgba(91, 100, 114, 0.16)',
+      url: 'https://mhawwel.vercel.app/',
+      fallbackUrl: 'https://mhawwel.vercel.app/',
+      iconSrc: '/assets/aistudio/1796938876492_d22f548f.jpg',
+      iconFallbackSrc: '/assets/aistudio/1796938876492_d22f548f.jpg',
+    },
+    {
+      id: 'dirham',
+      nameEn: 'Dirham',
+      nameAr: 'درهم',
+      status: 'live',
+      version: 'V1.0',
+      accent: '#52270A',
+      accentHover: '#66320F',
+      accentSoft: 'rgba(124, 63, 24, 0.20)',
+      url: 'https://dirham-sand.vercel.app/',
+      fallbackUrl: 'https://dirham-sand.vercel.app/',
+      iconSrc: '/assets/aistudio/1796931154945_c7f1bf42.jpg',
+      iconFallbackSrc: '/assets/aistudio/1796931154945_c7f1bf42.jpg',
     },
   ] satisfies EcosystemAppConfig[],
   socialLinks: [

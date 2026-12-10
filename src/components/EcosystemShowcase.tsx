@@ -7,11 +7,17 @@ import type {ResolvedEcosystemApp} from '../utils/ecosystem';
 import {AhmedPaperIcon} from './AhmedPaperIcon';
 import {
   AhmedsPaperMockup,
+  DirhamMockup,
   MiqyasMockup,
+  MuhawwilMockup,
+  NasagMockup,
   QalamiMockup,
   TayfMockup,
 } from './AppPreviewMockups';
+import {DirhamIcon} from './DirhamIcon';
 import {MiqyasIcon} from './MiqyasIcon';
+import {MuhawwilIcon} from './MuhawwilIcon';
+import {NasagIcon} from './NasagIcon';
 import {QalamiIcon} from './QalamiIcon';
 import {TayfIcon} from './TayfIcon';
 
@@ -24,11 +30,50 @@ interface EcosystemShowcaseProps {
 
 type AppTabFilter = 'all' | EcosystemAppConfig['id'];
 
+function renderAppIcon(id: EcosystemAppConfig['id'], size: 'xs' | 'sm' | 'md' | 'lg') {
+  switch (id) {
+    case 'ahmeds-paper':
+      return <AhmedPaperIcon size={size} />;
+    case 'tayf':
+      return <TayfIcon size={size} />;
+    case 'miqyas':
+      return <MiqyasIcon size={size} />;
+    case 'nasag':
+      return <NasagIcon size={size} />;
+    case 'muhawwil':
+      return <MuhawwilIcon size={size} />;
+    case 'dirham':
+      return <DirhamIcon size={size} />;
+    case 'qalami':
+    default:
+      return <QalamiIcon size={size} />;
+  }
+}
+
+function renderAppMockup(id: EcosystemAppConfig['id'], locale: Locale) {
+  switch (id) {
+    case 'ahmeds-paper':
+      return <AhmedsPaperMockup locale={locale} />;
+    case 'tayf':
+      return <TayfMockup locale={locale} />;
+    case 'miqyas':
+      return <MiqyasMockup locale={locale} />;
+    case 'nasag':
+      return <NasagMockup locale={locale} />;
+    case 'muhawwil':
+      return <MuhawwilMockup locale={locale} />;
+    case 'dirham':
+      return <DirhamMockup locale={locale} />;
+    case 'qalami':
+    default:
+      return <QalamiMockup locale={locale} />;
+  }
+}
+
 export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
   locale,
   copy,
   apps,
-  onOpenDownload,
 }) => {
   const isRtl = locale === 'ar';
   const ExternalArrow = isRtl ? ArrowUpLeft : ArrowUpRight;
@@ -52,7 +97,7 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
           className="mivra-reveal mb-8 flex flex-col gap-6 sm:mb-12 lg:flex-row lg:items-end lg:justify-between"
           data-visible={visible ? 'true' : 'false'}
         >
-          <div className="max-w-2xl">
+          <div className="max-w-md">
             <h2 className="text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl dark:text-[#F8FAFC]">
               {copy.showcase.sectionTitle}
             </h2>
@@ -72,7 +117,7 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
               aria-selected={selectedTab === 'all'}
               data-testid="tab-all"
               onClick={() => setSelectedTab('all')}
-              className={`min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] ${
+              className={`min-h-[36px] rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] ${
                 selectedTab === 'all'
                   ? 'bg-[#10B981] text-[#050708]'
                   : 'text-slate-600 hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
@@ -83,6 +128,7 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
             {apps.map((app) => {
               const active = selectedTab === app.id;
               const isTayf = app.id === 'tayf';
+              const isDirham = app.id === 'dirham';
               return (
                 <button
                   key={app.id}
@@ -91,17 +137,25 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
                   aria-selected={active}
                   data-testid={`tab-${app.id}`}
                   onClick={() => setSelectedTab(app.id)}
-                  className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] ${
+                  className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] ${
                     active
                       ? isTayf
                         ? 'text-[#09090B]'
-                        : 'text-white'
+                        : isDirham
+                          ? 'border border-[#8B4513] text-white'
+                          : 'text-white'
                       : 'text-slate-600 hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
                   }`}
                   style={active ? {backgroundColor: app.accent} : undefined}
                 >
                   <span
-                    className={`h-1.5 w-1.5 rounded-full ${active ? 'bg-current opacity-85' : ''}`}
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      active
+                        ? 'bg-current opacity-85'
+                        : isDirham
+                          ? 'ring-1 ring-[#8B4513]'
+                          : ''
+                    }`}
                     style={!active ? {backgroundColor: app.accent} : undefined}
                     aria-hidden="true"
                   />
@@ -120,13 +174,22 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
             const isAhmed = app.id === 'ahmeds-paper';
             const isTayf = app.id === 'tayf';
             const isMiqyas = app.id === 'miqyas';
+            const isNasag = app.id === 'nasag';
+            const isMuhawwil = app.id === 'muhawwil';
+            const isDirham = app.id === 'dirham';
             const displayVersion = app.version;
 
             const cardBorderClasses = isTayf
               ? 'border-[#FFB800]/30 hover:border-[#FFB800]/60 dark:border-[#FFB800]/30 dark:hover:border-[#FFB800]/60'
               : isMiqyas
                 ? 'border-[#7C3AED]/30 hover:border-[#8B5CF6]/60 dark:border-[#7C3AED]/35 dark:hover:border-[#8B5CF6]/65'
-                : 'border-slate-900/10 hover:border-slate-900/20 dark:border-white/[0.07] dark:hover:border-white/[0.15]';
+                : isNasag
+                  ? 'border-[#EA288C]/30 hover:border-[#EA288C]/60 dark:border-[#EA288C]/30 dark:hover:border-[#EA288C]/60'
+                  : isMuhawwil
+                    ? 'border-[#5B6472]/35 hover:border-[#94A3B8]/60 dark:border-[#5B6472]/40 dark:hover:border-[#94A3B8]/60'
+                    : isDirham
+                      ? 'border-[#85441A]/35 hover:border-[#85441A]/65 dark:border-[#85441A]/40 dark:hover:border-[#B45309]/65'
+                      : 'border-slate-900/10 hover:border-slate-900/20 dark:border-white/[0.07] dark:hover:border-white/[0.15]';
 
             const ctaClasses = isAhmed
               ? 'bg-[#E60026] text-white hover:bg-[#cc0022] focus-visible:ring-[#E60026]'
@@ -134,11 +197,18 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
                 ? 'bg-[#FFB800] text-[#09090B] hover:bg-[#FFC72C] focus-visible:ring-[#FFB800]'
                 : isMiqyas
                   ? 'bg-[#7C3AED] text-white hover:bg-[#8B5CF6] focus-visible:ring-[#7C3AED]'
-                  : 'bg-[#2563EB] text-white hover:bg-[#3B82F6] focus-visible:ring-[#2563EB]';
+                  : isNasag
+                    ? 'bg-[#EA288C] text-white hover:bg-[#D61F7C] focus-visible:ring-[#EA288C]'
+                    : isMuhawwil
+                      ? 'bg-[#5B6472] text-white hover:bg-[#6B7585] focus-visible:ring-[#5B6472]'
+                      : isDirham
+                        ? 'border border-[#85441A] bg-[#52270A] text-white hover:bg-[#66320F] focus-visible:ring-[#85441A]'
+                        : 'bg-[#2563EB] text-white hover:bg-[#3B82F6] focus-visible:ring-[#2563EB]';
 
             return (
               <article
                 key={app.id}
+                id={`app-${app.id}`}
                 data-app-id={app.id}
                 data-visible={visible ? 'true' : 'false'}
                 className={`mivra-reveal group relative overflow-hidden rounded-2xl border bg-white transition-colors duration-200 dark:bg-[#0B0F10] ${cardBorderClasses}`}
@@ -157,21 +227,13 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
                   <div className="flex flex-col justify-between gap-6 lg:col-span-6">
                     <div>
                       <div className="flex items-center gap-4">
-                        {isAhmed ? (
-                          <AhmedPaperIcon size="lg" />
-                        ) : isTayf ? (
-                          <TayfIcon size="lg" />
-                        ) : isMiqyas ? (
-                          <MiqyasIcon size="lg" />
-                        ) : (
-                          <QalamiIcon size="lg" />
-                        )}
+                        {renderAppIcon(app.id, 'lg')}
 
                         <div>
                           {/* Unboxed Metadata Line (Status · Version) */}
                           <div className="flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-[#94A3B8]">
                             <span
-                              className="h-2 w-2 shrink-0 rounded-full"
+                              className={`h-2 w-2 shrink-0 rounded-full ${isDirham ? 'ring-1 ring-[#8B4513]' : ''}`}
                               style={{backgroundColor: app.accent}}
                               aria-hidden="true"
                             />
@@ -259,15 +321,7 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
 
                   {/* Visual Mockup Column */}
                   <div className="lg:col-span-6">
-                    {isAhmed ? (
-                      <AhmedsPaperMockup locale={locale} />
-                    ) : isTayf ? (
-                      <TayfMockup locale={locale} />
-                    ) : isMiqyas ? (
-                      <MiqyasMockup locale={locale} />
-                    ) : (
-                      <QalamiMockup locale={locale} />
-                    )}
+                    {renderAppMockup(app.id, locale)}
                   </div>
                 </div>
               </article>
