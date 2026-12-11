@@ -122,7 +122,7 @@ export interface TranslationDictionary {
 
 export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
   ar: {
-    brandWordmark: 'MIVRA',
+    brandWordmark: 'MIRVA',
     brandTitle: 'منظومة ميرفا',
     nav: {
       home: 'الرئيسية',
@@ -337,14 +337,14 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     },
     footer: {
       tagline: 'منظومة تطبيقات محلية هادئة',
-      copyright: 'صُمّم بشغف ودقة معمارية · © 2026 MIVRA',
+      copyright: 'صُمّم بشغف ودقة معمارية · © 2026 MIRVA',
       onlineStatus: 'جميع الأنظمة تعمل بكفاءة',
       offlineStatus: 'العمل المحلي دون إنترنت مفعّل',
     },
   },
   en: {
-    brandWordmark: 'MIVRA',
-    brandTitle: 'MIVRA Ecosystem',
+    brandWordmark: 'MIRVA',
+    brandTitle: 'MIRVA Ecosystem',
     nav: {
       home: 'Home',
       apps: 'Apps',
@@ -374,7 +374,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       errorReload: 'Reload Page',
     },
     drawer: {
-      ecosystemLabel: 'MIVRA Ecosystem',
+      ecosystemLabel: 'MIRVA Ecosystem',
       navigationLabel: 'Quick Navigation',
       switcherLabel: 'Direct App Switcher',
       contactLabel: 'Contact Us',
@@ -382,17 +382,17 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     },
     hero: {
       eyebrow: 'Calm Local-First Software Ecosystem',
-      headline: 'MIVRA — Calm Digital Tools, Built to Stay Yours.',
+      headline: 'MIRVA — Calm Digital Tools, Built to Stay Yours.',
       subtitle:
         'A minimalist suite of fast, offline-ready web and mobile apps built for reading, writing, and focused study without clutter, mandatory accounts, or tracking.',
       primaryCta: 'Explore Apps',
-      secondaryCta: 'Mivra Philosophy',
+      secondaryCta: 'Mirva Philosophy',
     },
     showcase: {
       sectionTitle: 'The Ecosystem',
       sectionSubtitle: 'Focused instruments engineered to run locally on your device with clarity and speed.',
       allAppsTab: 'All Apps',
-      upcomingBanner: 'More MIVRA tools are currently in development...',
+      upcomingBanner: 'More MIRVA tools are currently in development...',
       apps: {
         'ahmeds-paper': {
           statusLive: 'Live Now',
@@ -407,7 +407,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
             '100% local privacy',
           ],
           ctaLive: "Open Ahmed's Paper",
-          ctaComingSoon: 'Coming Soon to MIVRA',
+          ctaComingSoon: 'Coming Soon to MIRVA',
         },
         qalami: {
           statusLive: 'Available Now',
@@ -418,7 +418,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
             'A quiet, distraction-free writing and note-taking studio designed for drafting thoughts, manuscripts, and structured notes with total focus.',
           features: ['Distraction-free writing', 'Instant local save', 'Flexible organization'],
           ctaLive: 'Open Qalami',
-          ctaComingSoon: 'Coming Soon to MIVRA',
+          ctaComingSoon: 'Coming Soon to MIRVA',
         },
         tayf: {
           statusLive: 'Available Now',
@@ -434,7 +434,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
             'Non-Destructive Retouching',
           ],
           ctaLive: 'Launch Tayf',
-          ctaComingSoon: 'Coming Soon to MIVRA',
+          ctaComingSoon: 'Coming Soon to MIRVA',
         },
         miqyas: {
           statusLive: 'Available Now',
@@ -452,7 +452,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
             '100% Offline & Local Privacy',
           ],
           ctaLive: 'Open Miqyas',
-          ctaComingSoon: 'Coming Soon to MIVRA',
+          ctaComingSoon: 'Coming Soon to MIRVA',
         },
         nasag: {
           statusLive: 'Available Now',
@@ -467,7 +467,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
             '100% Local Privacy',
           ],
           ctaLive: 'Open Nasag',
-          ctaComingSoon: 'Coming Soon to MIVRA',
+          ctaComingSoon: 'Coming Soon to MIRVA',
         },
         muhawwil: {
           statusLive: 'Available Now',
@@ -483,7 +483,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
             '100% Offline Processing',
           ],
           ctaLive: 'Open Muhawwil',
-          ctaComingSoon: 'Coming Soon to MIVRA',
+          ctaComingSoon: 'Coming Soon to MIRVA',
         },
         dirham: {
           statusLive: 'Available Now',
@@ -498,7 +498,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
             '100% Offline Privacy',
           ],
           ctaLive: 'Open Dirham',
-          ctaComingSoon: 'Coming Soon to MIVRA',
+          ctaComingSoon: 'Coming Soon to MIRVA',
         },
       },
     },
@@ -522,11 +522,11 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       desktopBody: 'Install as a standalone offline desktop app via Chrome or Edge.',
       desktopInstallCta: 'Install Desktop PWA',
       desktopFallbackNote: 'Click the Install (+) icon in the Chrome or Edge address bar.',
-      releasesPageLink: 'View all MIVRA Releases on GitHub',
+      releasesPageLink: 'View all MIRVA Releases on GitHub',
       webUrlPendingNote: 'Web URL is being finalized — APK release download is available below.',
     },
     philosophy: {
-      sectionTitle: 'Mivra Philosophy',
+      sectionTitle: 'Mirva Philosophy',
       sectionSubtitle: 'Three architectural principles guiding every interaction and line of code.',
       pillars: [
         {
@@ -551,14 +551,14 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     },
     contact: {
       title: 'Contact Us',
-      subtitle: 'Questions, feedback, or collaboration around the MIVRA ecosystem? Reach out directly anytime.',
+      subtitle: 'Questions, feedback, or collaboration around the MIRVA ecosystem? Reach out directly anytime.',
       sendEmail: 'Send Email',
       copyEmail: 'Copy Email',
       copied: 'Copied ✓',
     },
     footer: {
       tagline: 'Calm Local-First Software Ecosystem',
-      copyright: 'Crafted with architectural precision · © 2026 MIVRA',
+      copyright: 'Crafted with architectural precision · © 2026 MIRVA',
       onlineStatus: 'Local & Offline-First',
       offlineStatus: 'Offline Cache Active',
     },

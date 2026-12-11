@@ -65,7 +65,7 @@ const HERO_CAST: readonly CastMember[] = [
     bioAr:
       'الورقة المنقسمة الوفية؛ يحيط دوت بدرع زمردي يحميه من الضرر والأشواك، ويجذب بكسلات ميرفا القريبة في طريقه.',
     bioEn:
-      'The loyal split-leaf spirit; envelops Dot in an emerald shield that blocks hazards and magnetizes nearby MIVRA pixels.',
+      'The loyal split-leaf spirit; envelops Dot in an emerald shield that blocks hazards and magnetizes nearby MIRVA pixels.',
     cardClass:
       'border-[#00B87C]/30 bg-gradient-to-br from-[#00B87C]/[0.09] via-white to-emerald-50/40 hover:border-[#00B87C]/65 hover:shadow-[0_12px_30px_-12px_rgba(0,184,124,0.28)] dark:border-[#00B87C]/30 dark:from-[#00B87C]/[0.12] dark:via-[#08100E] dark:to-[#060908] dark:hover:border-[#00B87C]/65 dark:hover:shadow-[0_14px_34px_-12px_rgba(0,184,124,0.34)]',
     portraitBorderClass: 'border-[#00B87C]/55',
@@ -150,7 +150,7 @@ const MivraQuestIconSvg: React.FC<{className?: string}> = ({className = 'h-14 w-
   >
     <img
       src="/mivra-quest-icon.png"
-      alt="MIVRA Quest"
+      alt="MIRVA Quest"
       className="h-full w-full object-cover"
       loading="lazy"
       decoding="async"
@@ -900,12 +900,12 @@ export const MivraQuestShowcase: React.FC<MivraQuestShowcaseProps> = ({
             </div>
 
             <h2 className="text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl dark:text-[#F8FAFC]">
-              {isRtl ? 'ألعاب ميرفا' : 'MIVRA Play'}
+              {isRtl ? 'ألعاب ميرفا' : 'MIRVA Play'}
             </h2>
             <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-[#94A3B8]">
               {isRtl
                 ? 'مساحة معزولة مخصّصة للعب والخيال — خارج حدود أدوات العمل، لكن بنفس نقاء وهوية ميرفا.'
-                : 'An isolated realm dedicated to play and imagination — beyond work tools, crafted with the same pure MIVRA identity.'}
+                : 'An isolated realm dedicated to play and imagination — beyond work tools, crafted with the same pure MIRVA identity.'}
             </p>
           </div>
 
@@ -959,7 +959,7 @@ export const MivraQuestShowcase: React.FC<MivraQuestShowcaseProps> = ({
                     </div>
 
                     <h3 className="font-latin mt-2.5 text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl dark:text-[#F8FAFC]">
-                      MIVRA Quest
+                      MIRVA Quest
                     </h3>
                   </div>
                 </div>
@@ -1069,8 +1069,8 @@ export const MivraQuestShowcase: React.FC<MivraQuestShowcaseProps> = ({
                     className="text-base font-bold text-[#0F172A] sm:text-lg dark:text-[#F8FAFC]"
                   >
                     {isRtl
-                      ? 'قصة العالم والشخصيات — MIVRA Quest'
-                      : 'Lore & Characters — MIVRA Quest'}
+                      ? 'قصة العالم والشخصيات — MIRVA Quest'
+                      : 'Lore & Characters — MIRVA Quest'}
                   </h3>
                   <p className="text-xs text-[#7E22CE] dark:text-[#D8B4FE]">
                     {isRtl

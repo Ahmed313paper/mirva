@@ -90,7 +90,11 @@ test('keeps app entry coming_soon if explicitly marked coming_soon', () => {
   assert.equal(resolved.effectiveStatus, 'coming_soon');
 });
 
-test('configures official MIVRA contact email', () => {
+test('configures official MIRVA contact email and MIRVA/ميرفا brand wordmarks', () => {
+  assert.equal(ECOSYSTEM_CONFIG.brand.nameEn, 'MIRVA');
+  assert.equal(ECOSYSTEM_CONFIG.brand.nameAr, 'ميرفا');
+  assert.equal(TRANSLATIONS.ar.brandWordmark, 'MIRVA');
+  assert.equal(TRANSLATIONS.en.brandWordmark, 'MIRVA');
   assert.equal(ECOSYSTEM_CONFIG.contact.email, 'dae55ser@gmail.com');
 });
 
@@ -203,7 +207,7 @@ test('ambient music preference defaults to true and persists across toggles safe
   assert.doesNotThrow(() => persistMusicPreference(false, throwingStorage));
 });
 
-test('configures bilingual Games navigation labels and MIVRA Quest URL', async () => {
+test('configures bilingual Games navigation labels and MIRVA Quest URL', async () => {
   assert.equal(TRANSLATIONS.ar.nav.games, 'الألعاب');
   assert.equal(TRANSLATIONS.en.nav.games, 'Games');
   const mod = await import('../components/MivraQuestShowcase');

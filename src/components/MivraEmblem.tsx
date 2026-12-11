@@ -5,7 +5,7 @@ interface MivraLeafMarkProps {
 }
 
 /**
- * Transparent-background split pixel-leaf emblem matching the official Emerald MIVRA logo.
+ * Transparent-background split pixel-leaf emblem matching the official Emerald MIRVA logo.
  * Left blade adapts to currentColor (white in dark mode, deep slate in light mode);
  * right pixel-dissolving blade & 4 floating pixels use Emerald Green (#10B981).
  */
@@ -43,7 +43,7 @@ interface MivraWordmarkProps {
 }
 
 /**
- * Wide geometric futuristic MIVRA wordmark with signature Emerald Green horizontal bar inside 'A'.
+ * Wide geometric futuristic MIRVA wordmark with signature Emerald Green horizontal bar inside 'A'.
  */
 export const MivraWordmark: React.FC<MivraWordmarkProps> = ({
   className = 'h-4 w-auto',
@@ -62,16 +62,20 @@ export const MivraWordmark: React.FC<MivraWordmarkProps> = ({
       />
       {/* I */}
       <rect x="82" y="5" width="9.5" height="43" rx="1.5" fill="currentColor" />
-      {/* V */}
-      <path
-        d="M106 5H116.5L137.5 39.2L158.5 5H169L143.6 45.2C142.2 47.4 140 48.5 137.5 48.5C135 48.5 132.8 47.4 131.4 45.2L106 5Z"
-        fill="currentColor"
-      />
       {/* R (open top-left futuristic bowl + left lower leg + kicked diagonal leg) */}
-      <path
-        d="M180 5H222C232.5 5 239.5 11.2 239.5 19.8C239.5 27.6 233.6 33.4 224.8 34.4L241.5 48H228.5L212.5 34.6H189.5V48H180V26.5H221C226.4 26.5 230 23.8 230 19.8C230 15.8 226.4 13.2 221 13.2H180V5Z"
-        fill="currentColor"
-      />
+      <g transform="translate(-74, 0)">
+        <path
+          d="M180 5H222C232.5 5 239.5 11.2 239.5 19.8C239.5 27.6 233.6 33.4 224.8 34.4L241.5 48H228.5L212.5 34.6H189.5V48H180V26.5H221C226.4 26.5 230 23.8 230 19.8C230 15.8 226.4 13.2 221 13.2H180V5Z"
+          fill="currentColor"
+        />
+      </g>
+      {/* V */}
+      <g transform="translate(73, 0)">
+        <path
+          d="M106 5H116.5L137.5 39.2L158.5 5H169L143.6 45.2C142.2 47.4 140 48.5 137.5 48.5C135 48.5 132.8 47.4 131.4 45.2L106 5Z"
+          fill="currentColor"
+        />
+      </g>
       {/* A (outer chevron with open crossbar slot) */}
       <path
         d="M251 48L278.5 9C280.4 6.4 283.1 5 286.5 5C289.9 5 292.6 6.4 294.5 9L322 48H311.5L286.5 13.2L261.5 48H251Z"
@@ -88,7 +92,7 @@ interface MivraStackedLockupProps {
 }
 
 /**
- * Full stacked Emerald Leaf + futuristic "MIVRA" + geometric Arabic "ميرفا" brand lockup
+ * Full stacked Emerald Leaf + futuristic "MIRVA" + geometric Arabic "ميرفا" brand lockup
  * for the Slide-In Navigation Drawer and Footer.
  */
 export const MivraStackedLockup: React.FC<MivraStackedLockupProps> = ({

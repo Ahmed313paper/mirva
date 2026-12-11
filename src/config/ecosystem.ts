@@ -26,7 +26,7 @@ export interface SocialLinkConfig {
 
 export const ECOSYSTEM_CONFIG = {
   brand: {
-    nameEn: 'MIVRA',
+    nameEn: 'MIRVA',
     nameAr: 'ميرفا',
     accent: '#10B981',
     accentHover: '#059669',

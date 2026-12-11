@@ -15,7 +15,7 @@ test('preserves pure white, pure black, and grayscale pixels when recoloring', (
   assert.deepEqual(recolorGreenPixel(215, 215, 215, goldHsl), [215, 215, 215]);
 });
 
-test('recolors MIVRA emerald pixels accurately to Solar-Gold (#FFB800) and Electric Blue (#2563EB)', () => {
+test('recolors MIRVA emerald pixels accurately to Solar-Gold (#FFB800) and Electric Blue (#2563EB)', () => {
   const goldHsl = hexToHsl('#FFB800');
   const [gr, gg, gb] = recolorGreenPixel(0, 184, 124, goldHsl);
   const goldOut = rgbToHsl(gr, gg, gb);
