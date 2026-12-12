@@ -1,11 +1,14 @@
-import React from 'react';
+import React, {useState} from 'react';
+import {Pause, Play, SkipBack, SkipForward} from 'lucide-react';
 import type {Locale} from '../config/i18n';
 import {AhmedPaperIcon} from './AhmedPaperIcon';
 import {DirhamIcon} from './DirhamIcon';
+import {MadaIcon} from './MadaIcon';
 import {MiqyasIcon} from './MiqyasIcon';
 import {MuhawwilIcon} from './MuhawwilIcon';
 import {NasagIcon} from './NasagIcon';
 import {TayfIcon} from './TayfIcon';
+import {ZimamIcon} from './ZimamIcon';
 
 interface MockupProps {
   locale: Locale;
@@ -665,3 +668,286 @@ export const DirhamMockup: React.FC<MockupProps> = ({locale}) => {
     </div>
   );
 };
+
+interface ZimamTaskRow {
+  id: string;
+  labelAr: string;
+  labelEn: string;
+  priority: 'high' | 'med' | 'low';
+  initialDone: boolean;
+}
+
+const ZIMAM_INITIAL_TASKS: ZimamTaskRow[] = [
+  {
+    id: 'z1',
+    labelAr: 'مراجعة أولويات الصباح',
+    labelEn: 'Morning priority review',
+    priority: 'high',
+    initialDone: true,
+  },
+  {
+    id: 'z2',
+    labelAr: 'جلسة العمل العميق 45 دقيقة',
+    labelEn: 'Deep work sprint · 45m',
+    priority: 'high',
+    initialDone: true,
+  },
+  {
+    id: 'z3',
+    labelAr: 'تحديث سجل العادات اليومية',
+    labelEn: 'Daily habit streak check-in',
+    priority: 'med',
+    initialDone: true,
+  },
+  {
+    id: 'z4',
+    labelAr: 'إغلاق جدول المساء',
+    labelEn: 'Evening schedule wrap-up',
+    priority: 'low',
+    initialDone: false,
+  },
+];
+
+export const ZimamMockup: React.FC<MockupProps> = ({locale}) => {
+  const isRtl = locale === 'ar';
+  const [doneMap, setDoneMap] = useState<Record<string, boolean>>(() =>
+    Object.fromEntries(ZIMAM_INITIAL_TASKS.map((t) => [t.id, t.initialDone]))
+  );
+
+  const completedCount = ZIMAM_INITIAL_TASKS.filter((t) => doneMap[t.id]).length;
+  const pct = Math.round((completedCount / ZIMAM_INITIAL_TASKS.length) * 100);
+
+  const toggleTask = (id: string) => {
+    setDoneMap((prev) => ({...prev, [id]: !prev[id]}));
+  };
+
+  return (
+    <div className="select-none relative flex h-full min-h-[260px] w-full flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#07090B] p-4 shadow-inner">
+      {/* Subtle Vibrant Orange Ambient Corner Glow */}
+      <div
+        className="pointer-events-none absolute -top-10 end-4 h-44 w-44 rounded-full opacity-25 blur-3xl"
+        style={{backgroundColor: '#EB530A'}}
+      />
+
+      {/* Top Bar */}
+      <div
+        dir="ltr"
+        className="relative z-10 flex items-center justify-between gap-2 border-b border-white/[0.07] pb-2.5"
+      >
+        <div className="flex min-w-0 items-center gap-2">
+          <ZimamIcon size="xs" />
+          <span className="truncate font-latin text-[11px] font-medium text-slate-300">
+            {isRtl ? 'مهام_اليوم.zimam' : 'Daily_Focus.zimam'}
+          </span>
+        </div>
+        <div className="font-mono-tabular flex shrink-0 items-center gap-2 text-[10px]">
+          <span data-testid="zimam-preview-status" className="text-[#FB923C]">
+            {completedCount} / 4 • {pct}%
+          </span>
+          <span className="rounded bg-[#EB530A] px-1.5 py-0.5 text-[9px] font-semibold text-white">
+            V1.0
+          </span>
+        </div>
+      </div>
+
+      {/* Center: Interactive Checklist Rows & Orange Progress Indicator */}
+      <div className="relative z-10 my-3 flex flex-1 flex-col justify-between rounded-lg border border-white/[0.07] bg-[#0F1216] p-3.5">
+        <div className="space-y-1.5">
+          {ZIMAM_INITIAL_TASKS.map((task) => {
+            const checked = Boolean(doneMap[task.id]);
+            const barWidth =
+              task.priority === 'high'
+                ? 'w-8 bg-[#EB530A]'
+                : task.priority === 'med'
+                  ? 'w-5 bg-[#FB923C]/80'
+                  : 'w-3 bg-slate-500/60';
+            return (
+              <button
+                key={task.id}
+                type="button"
+                onClick={() => toggleTask(task.id)}
+                aria-pressed={checked}
+                aria-label={isRtl ? task.labelAr : task.labelEn}
+                className={`flex w-full items-center justify-between gap-2 rounded border px-2.5 py-1.5 text-start text-[10px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#EB530A] ${
+                  checked
+                    ? 'border-[#EB530A]/35 bg-[#EB530A]/12 text-slate-200'
+                    : 'border-white/[0.07] bg-[#0B0E12] text-slate-400 hover:border-[#EB530A]/40'
+                }`}
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <span
+                    className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded text-[9px] font-bold transition-colors ${
+                      checked
+                        ? 'bg-[#EB530A] text-white'
+                        : 'border border-[#EB530A]/65 bg-transparent text-transparent'
+                    }`}
+                  >
+                    ✓
+                  </span>
+                  <span className={`truncate ${checked ? 'line-through decoration-[#EB530A]/70 opacity-85' : ''}`}>
+                    {isRtl ? task.labelAr : task.labelEn}
+                  </span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className={`h-1.5 shrink-0 rounded-full ${barWidth}`}
+                />
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Orange Progress Indicator */}
+        <div className="mt-3 space-y-1">
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-[#EB530A] to-[#FB923C] transition-[width] duration-300 ease-out"
+              style={{width: `${pct}%`}}
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Bar */}
+      <div className="relative z-10 flex items-center justify-between px-1 text-[10px] text-slate-500">
+        <span>{isRtl ? 'محلي 100% • بدون إنترنت' : '100% Local • Offline'}</span>
+        <span className="font-medium text-[#FB923C]">
+          {isRtl ? 'تنظيم ذكي' : 'Zero Tracking'}
+        </span>
+      </div>
+    </div>
+  );
+};
+
+const MADA_EQ_BARS = [
+  {cls: 'mivra-eq-1', height: 'h-3'},
+  {cls: 'mivra-eq-2', height: 'h-6'},
+  {cls: 'mivra-eq-3', height: 'h-4'},
+  {cls: 'mivra-eq-1', height: 'h-7'},
+  {cls: 'mivra-eq-2', height: 'h-5'},
+  {cls: 'mivra-eq-3', height: 'h-8'},
+  {cls: 'mivra-eq-1', height: 'h-4'},
+  {cls: 'mivra-eq-2', height: 'h-6'},
+  {cls: 'mivra-eq-3', height: 'h-3.5'},
+  {cls: 'mivra-eq-1', height: 'h-7'},
+  {cls: 'mivra-eq-2', height: 'h-5'},
+  {cls: 'mivra-eq-3', height: 'h-4'},
+];
+
+export const MadaMockup: React.FC<MockupProps> = ({locale}) => {
+  const isRtl = locale === 'ar';
+  const [isPlaying, setIsPlaying] = useState(true);
+
+  return (
+    <div className="select-none relative flex h-full min-h-[260px] w-full flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#07090B] p-4 shadow-inner">
+      {/* Subtle Emerald Ambient Corner Glow */}
+      <div
+        className="pointer-events-none absolute -top-10 end-4 h-44 w-44 rounded-full opacity-25 blur-3xl"
+        style={{backgroundColor: '#048A55'}}
+      />
+
+      {/* Top Bar */}
+      <div
+        dir="ltr"
+        className="relative z-10 flex items-center justify-between gap-2 border-b border-white/[0.07] pb-2.5"
+      >
+        <div className="flex min-w-0 items-center gap-2">
+          <MadaIcon size="xs" />
+          <span className="truncate font-latin text-[11px] font-medium text-slate-300">
+            {isRtl ? 'مكتبة_الوسائط.mada' : 'Media_Library.mada'}
+          </span>
+        </div>
+        <div className="font-mono-tabular flex shrink-0 items-center gap-2 text-[10px]">
+          <span className="text-[#6EE7B7]">1080p • 60fps</span>
+          <span className="rounded bg-[#048A55] px-1.5 py-0.5 text-[9px] font-semibold text-white">
+            V1.0
+          </span>
+        </div>
+      </div>
+
+      {/* Center: Mini Media Player with Equalizer Bars & Play/Pause Controls */}
+      <div className="relative z-10 my-3 flex flex-1 flex-col justify-between rounded-lg border border-white/[0.07] bg-[#0F1216] p-3.5">
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <div className="truncate text-[11px] font-semibold text-slate-200">
+              {isRtl ? 'قائمة الصوتيات الهادئة' : 'Calm Ambient Sessions'}
+            </div>
+            <div className="mt-0.5 font-mono-tabular text-[9px] text-[#6EE7B7]">
+              {isPlaying
+                ? isRtl
+                  ? 'قيد التشغيل · مجلد محلي'
+                  : 'Playing · Local Folder'
+                : isRtl
+                  ? 'متوقف مؤقتاً · جاهز'
+                  : 'Paused · Ready'}
+            </div>
+          </div>
+
+          <div dir="ltr" className="flex shrink-0 items-center gap-1.5">
+            <span
+              aria-hidden="true"
+              className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-white/[0.08] bg-white/[0.03] text-slate-400"
+            >
+              <SkipBack className="h-3 w-3" />
+            </span>
+            <button
+              type="button"
+              data-testid="mada-preview-play-toggle"
+              onClick={() => setIsPlaying((prev) => !prev)}
+              aria-pressed={isPlaying}
+              aria-label={isPlaying ? (isRtl ? 'إيقاف مؤقت' : 'Pause preview') : (isRtl ? 'تشغيل' : 'Play preview')}
+              className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#048A55] text-white shadow-[0_0_12px_rgba(4,138,85,0.45)] transition-colors hover:bg-[#059669] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6EE7B7]"
+            >
+              {isPlaying ? (
+                <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : (
+                <Play className="h-3.5 w-3.5 translate-x-[0.5px]" aria-hidden="true" />
+              )}
+            </button>
+            <span
+              aria-hidden="true"
+              className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-white/[0.08] bg-white/[0.03] text-slate-400"
+            >
+              <SkipForward className="h-3 w-3" />
+            </span>
+          </div>
+        </div>
+
+        {/* Equalizer / Waveform Bars */}
+        <div
+          aria-hidden="true"
+          className="my-3 flex h-12 items-end justify-center gap-1.5 rounded-md border border-[#048A55]/25 bg-[#090C0E] px-3 py-2"
+        >
+          {MADA_EQ_BARS.map((bar, idx) => (
+            <span
+              key={idx}
+              className={`w-1.5 origin-bottom rounded-full bg-gradient-to-t from-[#048A55] via-[#10B981] to-[#6EE7B7] ${bar.height} ${
+                isPlaying ? bar.cls : 'scale-y-50 opacity-55 transition-transform duration-200'
+              }`}
+            />
+          ))}
+        </div>
+
+        {/* Emerald Playback Progress Bar */}
+        <div className="space-y-1">
+          <div dir="ltr" className="flex items-center justify-between font-mono-tabular text-[9px] text-slate-400">
+            <span className="text-[#6EE7B7]">02:14</span>
+            <span>04:48</span>
+          </div>
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
+            <div className="h-full w-[48%] rounded-full bg-gradient-to-r from-[#048A55] to-[#6EE7B7]" />
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Bar */}
+      <div className="relative z-10 flex items-center justify-between px-1 text-[10px] text-slate-500">
+        <span>{isRtl ? 'محلي 100% • بدون إنترنت' : '100% Local • Offline'}</span>
+        <span className="font-medium text-[#6EE7B7]">
+          {isRtl ? 'بدون إعلانات' : 'Zero Ads'}
+        </span>
+      </div>
+    </div>
+  );
+};
+

@@ -70,6 +70,8 @@ export interface TranslationDictionary {
       nasag: AppCopy;
       muhawwil: AppCopy;
       dirham: AppCopy;
+      zimam: AppCopy;
+      mada: AppCopy;
     };
   };
   downloads: {
@@ -277,6 +279,36 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
             'خصوصية مالية محلية 100%',
           ],
           ctaLive: 'افتح دِرهَم',
+          ctaComingSoon: 'قريباً في المنظومة',
+        },
+        zimam: {
+          statusLive: 'متاح الآن',
+          statusComingSoon: 'قريباً',
+          title: 'زمام — Zimam',
+          subtitle: 'Zimam',
+          description:
+            'نظام محلي لإدارة المهام والعادات وتنظيم الأولويات اليومية؛ يمنحك السيطرة الكاملة على وقتك وجدولك بواجهة سريعة وهادئة تعمل 100% على جهازك بدون حسابات أو تتبع.',
+          features: [
+            'إدارة ذكية للمهام والأولويات',
+            'تتبع العادات والجدول اليومي',
+            'خصوصية محلية 100% بدون إنترنت',
+          ],
+          ctaLive: 'افتح زمام',
+          ctaComingSoon: 'قريباً في المنظومة',
+        },
+        mada: {
+          statusLive: 'متاح الآن',
+          statusComingSoon: 'قريباً',
+          title: 'مدى — Mada',
+          subtitle: 'Mada',
+          description:
+            'مشغّل وسائط محلي فائق السلاسة للفيديو والصوتيات؛ مصمّم لتجربة مشاهدة واستماع نقية مع تنظيم ذكي للمجلدات وتشغيل في الخلفية يعمل 100% بدون إنترنت أو إعلانات.',
+          features: [
+            'مشغّل فيديو وصوتيات فائق السلاسة',
+            'تنظيم ذكي للمجلدات وقوائم التشغيل',
+            'تشغيل في الخلفية وخصوصية محلية 100%',
+          ],
+          ctaLive: 'افتح مدى',
           ctaComingSoon: 'قريباً في المنظومة',
         },
       },
@@ -498,6 +530,36 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
             '100% Offline Privacy',
           ],
           ctaLive: 'Open Dirham',
+          ctaComingSoon: 'Coming Soon to MIRVA',
+        },
+        zimam: {
+          statusLive: 'Available Now',
+          statusComingSoon: 'Coming Soon',
+          title: 'Zimam',
+          subtitle: 'زمام',
+          description:
+            'A local-first task, habit, and daily priority manager designed to give you complete control over your schedule and focus—running 100% offline on your device with zero accounts or tracking.',
+          features: [
+            'Smart Task & Priority Management',
+            'Daily Habit & Schedule Tracking',
+            '100% Local & Offline Privacy',
+          ],
+          ctaLive: 'Open Zimam',
+          ctaComingSoon: 'Coming Soon to MIRVA',
+        },
+        mada: {
+          statusLive: 'Available Now',
+          statusComingSoon: 'Coming Soon',
+          title: 'Mada',
+          subtitle: 'مدى',
+          description:
+            'An ultra-smooth local video and audio media player built for distraction-free playback—featuring smart folder organization and background audio running 100% offline with zero ads.',
+          features: [
+            'Ultra-Smooth Video & Audio Player',
+            'Smart Folder & Playlist Organization',
+            'Background Playback & 100% Local Privacy',
+          ],
+          ctaLive: 'Open Mada',
           ctaComingSoon: 'Coming Soon to MIRVA',
         },
       },

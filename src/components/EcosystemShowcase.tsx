@@ -8,18 +8,22 @@ import {AhmedPaperIcon} from './AhmedPaperIcon';
 import {
   AhmedsPaperMockup,
   DirhamMockup,
+  MadaMockup,
   MiqyasMockup,
   MuhawwilMockup,
   NasagMockup,
   QalamiMockup,
   TayfMockup,
+  ZimamMockup,
 } from './AppPreviewMockups';
 import {DirhamIcon} from './DirhamIcon';
+import {MadaIcon} from './MadaIcon';
 import {MiqyasIcon} from './MiqyasIcon';
 import {MuhawwilIcon} from './MuhawwilIcon';
 import {NasagIcon} from './NasagIcon';
 import {QalamiIcon} from './QalamiIcon';
 import {TayfIcon} from './TayfIcon';
+import {ZimamIcon} from './ZimamIcon';
 
 interface EcosystemShowcaseProps {
   locale: Locale;
@@ -44,6 +48,10 @@ function renderAppIcon(id: EcosystemAppConfig['id'], size: 'xs' | 'sm' | 'md' | 
       return <MuhawwilIcon size={size} />;
     case 'dirham':
       return <DirhamIcon size={size} />;
+    case 'zimam':
+      return <ZimamIcon size={size} />;
+    case 'mada':
+      return <MadaIcon size={size} />;
     case 'qalami':
     default:
       return <QalamiIcon size={size} />;
@@ -64,6 +72,10 @@ function renderAppMockup(id: EcosystemAppConfig['id'], locale: Locale) {
       return <MuhawwilMockup locale={locale} />;
     case 'dirham':
       return <DirhamMockup locale={locale} />;
+    case 'zimam':
+      return <ZimamMockup locale={locale} />;
+    case 'mada':
+      return <MadaMockup locale={locale} />;
     case 'qalami':
     default:
       return <QalamiMockup locale={locale} />;
@@ -177,6 +189,8 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
             const isNasag = app.id === 'nasag';
             const isMuhawwil = app.id === 'muhawwil';
             const isDirham = app.id === 'dirham';
+            const isZimam = app.id === 'zimam';
+            const isMada = app.id === 'mada';
             const displayVersion = app.version;
 
             const cardBorderClasses = isTayf
@@ -189,7 +203,11 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
                     ? 'border-[#5B6472]/35 hover:border-[#94A3B8]/60 dark:border-[#5B6472]/40 dark:hover:border-[#94A3B8]/60'
                     : isDirham
                       ? 'border-[#85441A]/35 hover:border-[#85441A]/65 dark:border-[#85441A]/40 dark:hover:border-[#B45309]/65'
-                      : 'border-slate-900/10 hover:border-slate-900/20 dark:border-white/[0.07] dark:hover:border-white/[0.15]';
+                      : isZimam
+                        ? 'border-[#EB530A]/30 hover:border-[#EB530A]/60 dark:border-[#EB530A]/35 dark:hover:border-[#EB530A]/65'
+                        : isMada
+                          ? 'border-[#048A55]/30 hover:border-[#048A55]/60 dark:border-[#048A55]/35 dark:hover:border-[#048A55]/65'
+                          : 'border-slate-900/10 hover:border-slate-900/20 dark:border-white/[0.07] dark:hover:border-white/[0.15]';
 
             const ctaClasses = isAhmed
               ? 'bg-[#E60026] text-white hover:bg-[#cc0022] focus-visible:ring-[#E60026]'
@@ -203,7 +221,11 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
                       ? 'bg-[#5B6472] text-white hover:bg-[#6B7585] focus-visible:ring-[#5B6472]'
                       : isDirham
                         ? 'border border-[#85441A] bg-[#52270A] text-white hover:bg-[#66320F] focus-visible:ring-[#85441A]'
-                        : 'bg-[#2563EB] text-white hover:bg-[#3B82F6] focus-visible:ring-[#2563EB]';
+                        : isZimam
+                          ? 'bg-[#EB530A] text-white hover:bg-[#D44908] focus-visible:ring-[#EB530A]'
+                          : isMada
+                            ? 'bg-[#048A55] text-white hover:bg-[#037347] focus-visible:ring-[#048A55]'
+                            : 'bg-[#2563EB] text-white hover:bg-[#3B82F6] focus-visible:ring-[#2563EB]';
 
             return (
               <article

@@ -6,6 +6,7 @@ import type {ResolvedEcosystemApp} from '../utils/ecosystem';
 import {AhmedPaperIcon} from './AhmedPaperIcon';
 import {ContactEmailActions} from './ContactEmailActions';
 import {DirhamIcon} from './DirhamIcon';
+import {MadaIcon} from './MadaIcon';
 import {MiqyasIcon} from './MiqyasIcon';
 import {MivraStackedLockup} from './MivraEmblem';
 import {MuhawwilIcon} from './MuhawwilIcon';
@@ -13,6 +14,7 @@ import {NasagIcon} from './NasagIcon';
 import {PWAInstallButton} from './PWAInstallButton';
 import {QalamiIcon} from './QalamiIcon';
 import {TayfIcon} from './TayfIcon';
+import {ZimamIcon} from './ZimamIcon';
 
 interface NavigationDrawerProps {
   open: boolean;
@@ -153,6 +155,8 @@ export const NavigationDrawer: React.FC<NavigationDrawerProps> = ({
               const isNasag = app.id === 'nasag';
               const isMuhawwil = app.id === 'muhawwil';
               const isDirham = app.id === 'dirham';
+              const isZimam = app.id === 'zimam';
+              const isMada = app.id === 'mada';
 
               const innerContent = (
                 <div className="flex w-full items-center justify-between gap-3">
@@ -169,6 +173,10 @@ export const NavigationDrawer: React.FC<NavigationDrawerProps> = ({
                       <MuhawwilIcon size="sm" />
                     ) : isDirham ? (
                       <DirhamIcon size="sm" />
+                    ) : isZimam ? (
+                      <ZimamIcon size="sm" />
+                    ) : isMada ? (
+                      <MadaIcon size="sm" />
                     ) : (
                       <QalamiIcon size="sm" />
                     )}

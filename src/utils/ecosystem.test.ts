@@ -304,10 +304,10 @@ test('detects Android/HarmonyOS, iOS/iPadOS, and Desktop platforms for download 
   );
 });
 
-test('orders all 7 ecosystem apps cleanly after Miqyas with live URLs, accents, and attached icons', () => {
+test('orders all 9 ecosystem apps cleanly with Zimam and Mada, live URLs, accents, and attached icons', () => {
   assert.deepEqual(
     ECOSYSTEM_CONFIG.apps.map((a) => a.id),
-    ['ahmeds-paper', 'qalami', 'tayf', 'miqyas', 'nasag', 'muhawwil', 'dirham']
+    ['ahmeds-paper', 'qalami', 'tayf', 'miqyas', 'nasag', 'muhawwil', 'dirham', 'zimam', 'mada']
   );
 
   const nasag = resolveAppEntry(ECOSYSTEM_CONFIG.apps.find((a) => a.id === 'nasag')!);
@@ -348,7 +348,34 @@ test('orders all 7 ecosystem apps cleanly after Miqyas with live URLs, accents, 
   assert.equal(TRANSLATIONS.en.showcase.apps.dirham.features.length, 3);
   assert.equal(TRANSLATIONS.ar.showcase.apps.dirham.ctaLive, 'افتح دِرهَم');
   assert.equal(TRANSLATIONS.en.showcase.apps.dirham.ctaLive, 'Open Dirham');
+
+  const zimam = resolveAppEntry(ECOSYSTEM_CONFIG.apps.find((a) => a.id === 'zimam')!);
+  assert.equal(zimam.effectiveStatus, 'live');
+  assert.equal(zimam.version, 'V1.0');
+  assert.equal(zimam.accent, '#EB530A');
+  assert.equal(zimam.resolvedUrl, 'https://zimam-psi.vercel.app/');
+  assert.equal(zimam.iconSrc, '/assets/aistudio/1796986487498_636e102a.jpg');
+  assert.equal(TRANSLATIONS.ar.showcase.apps.zimam.title, 'زمام — Zimam');
+  assert.equal(TRANSLATIONS.en.showcase.apps.zimam.title, 'Zimam');
+  assert.equal(TRANSLATIONS.ar.showcase.apps.zimam.features.length, 3);
+  assert.equal(TRANSLATIONS.en.showcase.apps.zimam.features.length, 3);
+  assert.equal(TRANSLATIONS.ar.showcase.apps.zimam.ctaLive, 'افتح زمام');
+  assert.equal(TRANSLATIONS.en.showcase.apps.zimam.ctaLive, 'Open Zimam');
+
+  const mada = resolveAppEntry(ECOSYSTEM_CONFIG.apps.find((a) => a.id === 'mada')!);
+  assert.equal(mada.effectiveStatus, 'live');
+  assert.equal(mada.version, 'V1.0');
+  assert.equal(mada.accent, '#048A55');
+  assert.equal(mada.resolvedUrl, 'https://mada-six.vercel.app/');
+  assert.equal(mada.iconSrc, '/assets/aistudio/1797015156976_9c213c7b.jpg');
+  assert.equal(TRANSLATIONS.ar.showcase.apps.mada.title, 'مدى — Mada');
+  assert.equal(TRANSLATIONS.en.showcase.apps.mada.title, 'Mada');
+  assert.equal(TRANSLATIONS.ar.showcase.apps.mada.features.length, 3);
+  assert.equal(TRANSLATIONS.en.showcase.apps.mada.features.length, 3);
+  assert.equal(TRANSLATIONS.ar.showcase.apps.mada.ctaLive, 'افتح مدى');
+  assert.equal(TRANSLATIONS.en.showcase.apps.mada.ctaLive, 'Open Mada');
 });
+
 
 
 

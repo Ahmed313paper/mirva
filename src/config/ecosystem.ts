@@ -1,7 +1,7 @@
 export type AppStatus = 'live' | 'coming_soon';
 
 export interface EcosystemAppConfig {
-  id: 'ahmeds-paper' | 'qalami' | 'tayf' | 'miqyas' | 'nasag' | 'muhawwil' | 'dirham';
+  id: 'ahmeds-paper' | 'qalami' | 'tayf' | 'miqyas' | 'nasag' | 'muhawwil' | 'dirham' | 'zimam' | 'mada';
   nameEn: string;
   nameAr: string;
   status: AppStatus;
@@ -136,6 +136,34 @@ export const ECOSYSTEM_CONFIG = {
       fallbackUrl: 'https://dirham-sand.vercel.app/',
       iconSrc: '/assets/aistudio/1796931154945_c7f1bf42.jpg',
       iconFallbackSrc: '/assets/aistudio/1796931154945_c7f1bf42.jpg',
+    },
+    {
+      id: 'zimam',
+      nameEn: 'Zimam',
+      nameAr: 'زمام',
+      status: 'live',
+      version: 'V1.0',
+      accent: '#EB530A',
+      accentHover: '#D44908',
+      accentSoft: 'rgba(235, 83, 10, 0.16)',
+      url: 'https://zimam-psi.vercel.app/',
+      fallbackUrl: 'https://zimam-psi.vercel.app/',
+      iconSrc: '/assets/aistudio/1796986487498_636e102a.jpg',
+      iconFallbackSrc: '/assets/aistudio/1796986487498_636e102a.jpg',
+    },
+    {
+      id: 'mada',
+      nameEn: 'Mada',
+      nameAr: 'مدى',
+      status: 'live',
+      version: 'V1.0',
+      accent: '#048A55',
+      accentHover: '#037347',
+      accentSoft: 'rgba(4, 138, 85, 0.16)',
+      url: 'https://mada-six.vercel.app/',
+      fallbackUrl: 'https://mada-six.vercel.app/',
+      iconSrc: '/assets/aistudio/1797015156976_9c213c7b.jpg',
+      iconFallbackSrc: '/assets/aistudio/1797015156976_9c213c7b.jpg',
     },
   ] satisfies EcosystemAppConfig[],
   socialLinks: [
