@@ -2,7 +2,6 @@ import React, {useState} from 'react';
 import {ArrowUpLeft, ArrowUpRight, Clock} from 'lucide-react';
 import type {EcosystemAppConfig} from '../config/ecosystem';
 import type {Locale, TranslationDictionary} from '../config/i18n';
-import {useReveal} from '../hooks/useReveal';
 import type {ResolvedEcosystemApp} from '../utils/ecosystem';
 import {AhmedPaperIcon} from './AhmedPaperIcon';
 import {
@@ -89,7 +88,6 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
 }) => {
   const isRtl = locale === 'ar';
   const ExternalArrow = isRtl ? ArrowUpLeft : ArrowUpRight;
-  const {ref: sectionRef, visible} = useReveal<HTMLElement>();
   const [selectedTab, setSelectedTab] = useState<AppTabFilter>('all');
 
   const visibleApps =
@@ -100,15 +98,11 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
   return (
     <section
       id="apps"
-      ref={sectionRef}
       className="scroll-mt-20 border-t border-slate-900/8 py-16 sm:py-24 dark:border-white/[0.06]"
     >
       <div className="mivra-safe-container mx-auto max-w-6xl lg:px-8">
         {/* Section Heading + Minimalist Ecosystem App Tabs */}
-        <div
-          className="mivra-reveal mb-8 flex flex-col gap-6 sm:mb-12 lg:flex-row lg:items-end lg:justify-between"
-          data-visible={visible ? 'true' : 'false'}
-        >
+        <div className="mb-8 flex flex-col gap-6 sm:mb-12 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-md">
             <h2 className="text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl dark:text-[#F8FAFC]">
               {copy.showcase.sectionTitle}
@@ -121,7 +115,7 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
           <div
             role="tablist"
             aria-label={copy.showcase.sectionTitle}
-            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-900/10 bg-white p-1 dark:border-white/[0.08] dark:bg-[#0B0F10]"
+            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-900/10 bg-white p-1.5 dark:border-white/[0.08] dark:bg-[#0B0F10]"
           >
             <button
               type="button"
@@ -129,7 +123,7 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
               aria-selected={selectedTab === 'all'}
               data-testid="tab-all"
               onClick={() => setSelectedTab('all')}
-              className={`min-h-[36px] rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] ${
+              className={`min-h-[36px] shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] ${
                 selectedTab === 'all'
                   ? 'bg-[#10B981] text-[#050708]'
                   : 'text-slate-600 hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
@@ -149,7 +143,7 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
                   aria-selected={active}
                   data-testid={`tab-${app.id}`}
                   onClick={() => setSelectedTab(app.id)}
-                  className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] ${
+                  className={`inline-flex min-h-[36px] shrink-0 whitespace-nowrap items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] ${
                     active
                       ? isTayf
                         ? 'text-[#09090B]'
@@ -232,8 +226,7 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
                 key={app.id}
                 id={`app-${app.id}`}
                 data-app-id={app.id}
-                data-visible={visible ? 'true' : 'false'}
-                className={`mivra-reveal group relative overflow-hidden rounded-2xl border bg-white transition-colors duration-200 dark:bg-[#0B0F10] ${cardBorderClasses}`}
+                className={`group relative overflow-hidden rounded-2xl border bg-white opacity-100 visible transition-colors duration-200 dark:bg-[#0B0F10] ${cardBorderClasses}`}
               >
                 {/* Subtle accent hover glow inside card edge */}
                 <div
@@ -352,10 +345,7 @@ export const EcosystemShowcase: React.FC<EcosystemShowcaseProps> = ({
         </div>
 
         {/* Understated Upcoming Ecosystem Strip */}
-        <div
-          data-visible={visible ? 'true' : 'false'}
-          className="mivra-reveal mt-8 flex items-center justify-center rounded-xl border border-dashed border-slate-900/12 px-5 py-4 text-center text-sm text-slate-500 dark:border-white/[0.09] dark:text-[#94A3B8]"
-        >
+        <div className="mt-8 flex items-center justify-center rounded-xl border border-dashed border-slate-900/12 px-5 py-4 text-center text-sm text-slate-500 dark:border-white/[0.09] dark:text-[#94A3B8]">
           {copy.showcase.upcomingBanner}
         </div>
       </div>
